@@ -85,31 +85,31 @@ export function connectMutationError(
 export const PAGE_STYLE = `
   :root {
     color-scheme: light dark;
-    --font: "FT Kunst Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-            "Helvetica Neue", sans-serif;
-    --base: #fcfcfb;
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto,
+            "Helvetica Neue", Arial, sans-serif;
+    --base: #ffffff;
     --control: #ffffff;
-    --line: #e8e7e4;
-    --text: #1c1a18;
-    --strong: #100f0d;
-    --subtle: oklch(52% 0.006 60);
-    --brand: #ff4801;
-    --danger: oklch(63.7% 0.237 25.331);
+    --line: #ebebeb;
+    --text: #292929;
+    --strong: #292929;
+    --subtle: #5d5d5d;
+    --brand: #348cff;
+    --danger: #b42318;
     /* Kumo's primary button is "contrast": near-black in light mode, the accent in dark. */
-    --contrast: #14110f;
+    --contrast: #292929;
     --on-contrast: #ffffff;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --base: oklch(0.115 0.012 285);
-      --control: oklch(0.155 0.011 285);
-      --line: oklch(0.34 0.022 285);
-      --text: oklch(0.92 0.01 285);
-      --strong: oklch(0.92 0.01 285);
-      --subtle: oklch(0.66 0.02 285);
-      --brand: #b84e00;
+      --base: #161616;
+      --control: #1c1c1c;
+      --line: #303030;
+      --text: #f0f0f0;
+      --strong: #ffffff;
+      --subtle: #b3b3b3;
+      --brand: #1a6ff6;
       --danger: oklch(70.4% 0.191 22.216);
-      --contrast: #b84e00;
+      --contrast: #1a6ff6;
     }
   }
 
@@ -117,7 +117,7 @@ export const PAGE_STYLE = `
          justify-content: center; background: var(--base); color: var(--text);
          -webkit-font-smoothing: antialiased; }
   main { width: 100%; max-width: 420px; }
-  h1 { font-size: 17px; font-weight: 600; color: var(--strong); margin: 0 0 6px;
+  h1 { font-size: 18px; font-weight: 500; color: var(--strong); margin: 0 0 6px;
        letter-spacing: -0.01em; }
   p.sub { margin: 0 0 24px; color: var(--subtle); font-size: 14px; }
   p.err { color: var(--danger); font-size: 13px; margin: 0 0 16px; }

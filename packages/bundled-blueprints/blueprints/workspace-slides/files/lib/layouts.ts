@@ -13,12 +13,14 @@ export interface SlideTemplate {
   blocks: BlockInput[];
 }
 
+/** The colours that identify a brand bar: the current ones, then those of decks made before the Embed theme. */
+export const BRAND_BAR_STOPS = [["#2567D8", "#3A83F7", "#A9CBFF"], ["#FF6633", "#F6821F", "#FBAD41"]];
 /** The content slides' brand bar: a 1200 × 12 gradient, drawn as an `svg` block at y 663. */
-export const BOTTOM_BAR_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 12" preserveAspectRatio="none"><defs><linearGradient id="brandbar"><stop stop-color="#FF6633"/><stop offset=".5" stop-color="#F6821F"/><stop offset="1" stop-color="#FBAD41"/></linearGradient></defs><rect width="1200" height="12" fill="url(#brandbar)"/></svg>`;
+export const BOTTOM_BAR_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 12" preserveAspectRatio="none"><defs><linearGradient id="brandbar"><stop stop-color="#2567D8"/><stop offset=".5" stop-color="#3A83F7"/><stop offset="1" stop-color="#A9CBFF"/></linearGradient></defs><rect width="1200" height="12" fill="url(#brandbar)"/></svg>`;
 
 function makeTitleSlide(): SlideTemplate {
   return {
-    background: { color: "#F6821F", inset: false, coverOrange: true },
+    background: { color: "#3A83F7", inset: false, coverOrange: true },
     blocks: [
       {
         type: "title",
@@ -141,7 +143,7 @@ function makeFourColumnSlide(): SlideTemplate {
           text: String(i + 1).padStart(2, "0"),
           fontSize: 14,
           weight: 600,
-          color: "#FF6633",
+          color: "#2567D8",
           family: "sans",
           align: "left",
           lineHeight: 1.2

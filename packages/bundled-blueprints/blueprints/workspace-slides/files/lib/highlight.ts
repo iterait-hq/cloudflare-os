@@ -1,6 +1,6 @@
 // The colour of a title's highlighted words (`highlight`). The theme accent,
 // unless that would be hard to read on the slide's background -- on the
-// orange cover, accent orange on orange all but vanishes -- in which case the
+// blue cover, accent blue on blue all but vanishes -- in which case the
 // first of black or white that reads well (at least 3:1, the WCAG minimum for
 // large text) and stands apart from the title's own colour. The browser
 // renderer (client.ts) and the PowerPoint export (lib/pptx.ts) both colour
@@ -8,15 +8,15 @@
 
 import type { SlideBackground } from "./protocol.ts";
 
-/** The theme accent highlights use where it reads well (client `C.orange`). */
-export const HIGHLIGHT_ACCENT = "#FF5F2E";
+/** The theme accent highlights use where it reads well (client `C.accent`). */
+export const HIGHLIGHT_ACCENT = "#2567D8";
 /** The least contrast a highlight keeps with the background behind it. */
 const MIN_HIGHLIGHT_CONTRAST = 3;
 
 // What a block on the slide sits on: the inset surface when it is on, else
 // the cover artwork (its tone under the title, where it is darkest), else
 // the slide's colour (client renderSlide / C).
-const SURFACE = "#FFF9EF", PAGE = "#F5F1EB", COVER_TONE = "#FF6018";
+const SURFACE = "#FFFFFF", PAGE = "#F5F5F7", COVER_TONE = "#2567D8";
 
 /** The colour behind a slide's blocks, as far as legibility goes. */
 export function slideBackdrop(background: SlideBackground | null | undefined): string {

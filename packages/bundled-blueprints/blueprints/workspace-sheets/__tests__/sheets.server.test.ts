@@ -550,7 +550,7 @@ describe("untrusted input", () => {
     await gadget.updatePresence({ clientId: "x".repeat(500), name: "Eve", color: "red;position:fixed;inset:0", sheetId: null, r1: 0, c1: 0, r2: 0, c2: 0 });
     await gadget.updatePresence({ clientId: "y", name: "Ann", color: "hsl(120 62% 48%)", sheetId: null, r1: 0, c1: 0, r2: 0, c2: 0 });
     expect(seen.filter((event) => (event as { type: string }).type === "cursor")).toMatchObject([
-      { clientId: "x".repeat(80), color: "#e1632e" },
+      { clientId: "x".repeat(80), color: "#348cff" },
       { clientId: "y", color: "hsl(120 62% 48%)" },
     ]);
     await gadget.setCell({ ref: "A1", value: 1 });
@@ -857,10 +857,10 @@ describe("XLSX export", () => {
     expect(line).toContain('<c:tickLblPos val="low"/>');
     expect(line).toContain('<c:numFmt formatCode="General" sourceLinked="0"/>');
     const pie = part(parts, "xl/charts/chart2.xml");
-    // Jan and Apr are the grid's first two slices (orange, blue); Feb is negative and comes after;
+    // Jan and Apr are the grid's first two slices (blue, green); Feb is negative and comes after;
     // Mar (blank) and May (zero) have no slice, so no colour and no legend entry.
     const colours = [...pie.matchAll(/<c:dPt><c:idx val="(\d)"\/><c:bubble3D val="0"\/><c:spPr><a:solidFill><a:srgbClr val="(\w+)"/g)].map((m) => [Number(m[1]), m[2]]);
-    expect(colours).toEqual([[0, "E1632E"], [3, "3478C7"], [1, "1F9D77"]]);
+    expect(colours).toEqual([[0, "3A83F7"], [3, "1F9D77"], [1, "8B5FBF"]]);
     expect(pie).toContain('<c:legend><c:legendPos val="r"/><c:legendEntry><c:idx val="2"/><c:delete val="1"/></c:legendEntry><c:legendEntry><c:idx val="4"/><c:delete val="1"/></c:legendEntry><c:overlay val="0"/></c:legend>');
     // Feb is negative: the grid stacks it leftwards from zero, so Excel's axis isn't pinned at 0.
     expect(part(parts, "xl/charts/chart3.xml")).toContain('<c:valAx><c:axId val="2"/><c:scaling><c:orientation val="minMax"/></c:scaling>');

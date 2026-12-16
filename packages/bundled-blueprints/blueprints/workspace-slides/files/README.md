@@ -1,7 +1,7 @@
 # Slides
 
 A composable, multiplayer slide deck builder, in a clean branded style (an
-orange accent palette on white slides). The deck is data: an ordered list of
+Embed blue accent palette on white slides). The deck is data: an ordered list of
 slides, each a background plus typed blocks placed on a 1200 × 675 canvas.
 People edit it in the browser; agents edit it through the RPC API below, and
 open editors show each agent change landing as it is saved. It exports to
@@ -23,11 +23,11 @@ PowerPoint, HTML and PDF.
 
 1. **Build new slides from a layout.** `addSlide(atIndex, { layout })`
    creates an on-brand slide with placeholder blocks; then fill them in with
-   `updateBlock`, one block per call. Layouts: `title` (orange cover),
+   `updateBlock`, one block per call. Layouts: `title` (blue cover),
    `content` (eyebrow, headline, body), `twoColumn`, `fourColumn` (see
    "Layouts"). Only assemble a slide from raw blocks when no layout fits.
 2. **Slides are white with the brand bar** unless the user asks otherwise:
-   white background, Ruby eyebrow, black headline, the gradient bar at the
+   white background, Deep blue eyebrow, black headline, the gradient bar at the
    bottom. The `content`-based layouts give you exactly that.
 3. **Never set `background.inset`** unless the user asks for the inset
    surface (a cream rounded panel). Leave it out; `addSlide` stores
@@ -76,13 +76,13 @@ listed; each placeholder text is meant to be replaced.
 
 | Layout | Background | Blocks |
 | --- | --- | --- |
-| `title` | `{ color: "#F6821F", inset: false, coverOrange: true }` (orange cover art) | `title` "[TITLE]" at 33,245 w760, 58px/700 white |
+| `title` | `{ color: "#3A83F7", inset: false, coverOrange: true }` (blue cover art) | `title` "[TITLE]" at 33,245 w760, 58px/700 white |
 | `content` | `{ color: "#FFFFFF", inset: false, dotGrid: 0 }` | `sectionLabel` at 36,35; `title` at 35,76 w984, 28px/600 black; `text` body at 36,204 w760, 19px/400/1.6; brand bar |
 | `twoColumn` | as `content` | `sectionLabel`; `title`; then per column (x 36, 609; w 553): heading `text` at y204 (18px/600) and body `text` at y252 (19px/400); brand bar |
-| `fourColumn` | as `content` | `sectionLabel`; `title`; then per column (x 34, 328, 622, 916; w 260): number `text` "01"… at y194 (14px/600 Ruby), heading at y228 (16px/600), body at y272 (15px/400 `#747474`); brand bar |
+| `fourColumn` | as `content` | `sectionLabel`; `title`; then per column (x 34, 328, 622, 916; w 260): number `text` "01"… at y194 (14px/600 Deep blue), heading at y228 (16px/600), body at y272 (15px/400 `#747474`); brand bar |
 
 The brand bar is an `svg` block at `x 0, y 663, w 1200, h 12` holding the
-Ruby → Tangerine → Mango gradient (`BOTTOM_BAR_SVG`), `fit: "stretch"`.
+Deep blue → Blue → Sky gradient (`BOTTOM_BAR_SVG`), `fit: "stretch"`.
 Keep it on content slides.
 
 With `layout`, `blocks` must be absent (passing both is an error), an
@@ -90,8 +90,8 @@ With `layout`, `blocks` must be absent (passing both is an error), an
 unknown layout is refused with an error listing the valid ones.
 
 **Brand style** for anything you add by hand: Inter throughout, weights
-400/500/600/700. Ruby `#FF6633` (eyebrows, accents), Tangerine `#F6821F`,
-Mango `#FBAD41`, black `#000000` text, muted gray `#747474`, rules
+400/500/600/700. Deep blue `#2567D8` (eyebrows, accents), Blue `#3A83F7`,
+Sky `#A9CBFF`, black `#000000` text, muted gray `#747474`, rules
 `#E5E5E5`. Headlines are specific assertions, at most two lines; body copy
 roughly 40–60 words with white space on the right. Cards and boxes are flat
 white with thin rules.
@@ -170,30 +170,30 @@ Every block is `{ id, type, x, y, w?, h?, props }` in slide coordinates
 
 | Type | Props (defaults) | Notes |
 | --- | --- | --- |
-| `sectionLabel` | `text` | The eyebrow: always Ruby, 10px, 600, uppercase. |
+| `sectionLabel` | `text` | The eyebrow: always Deep blue, 10px, 600, uppercase. |
 | `title` | `text`, `fontSize` (58), `weight` (700), `color`, `letterSpacing`, `lineHeight`, `highlight` ("") | Resizable width. |
 | `subtitle` | `text`, `fontSize` (17), `weight` (600), `color`, `lineHeight` | |
 | `text` | `text`, `fontSize` (19), `weight` (400), `color` (#000000), `align` (left/center/right), `lineHeight` (1.6), `family` ("sans") | Body copy; `\n` breaks lines. |
-| `bulletList` | `text` (one item per line), `treatment` (`primary` 19px / `compact` 17px) | Tangerine dots; shows at most 6 items. |
+| `bulletList` | `text` (one item per line), `treatment` (`primary` 19px / `compact` 17px) | Blue dots; shows at most 6 items. |
 | `card` | `eyebrow`, `title`, `body`, `tone`, `topStripe` | Needs `w`, `h`. Tone and stripe currently draw nothing different. |
 | `box` | `title`, `body`, `dashed`, `tone` | Diagram box; needs `w`, `h`. |
-| `tonePill` | `text`, `tone` (`neutral`/`tangerine`/`ruby`) | |
+| `tonePill` | `text`, `tone` (`neutral`/`tangerine` = Blue/`ruby` = Deep blue) | |
 | `divider` | `color`, `opacity` | A rule; `w`, `h` (e.g. h 2). |
 | `shape` | `kind` (`rect`/`ellipse`), `fill`, `stroke`, `strokeWidth` (1), `radius` (2), `opacity` | |
-| `arrow` | `x1`, `y1`, `x2`, `y2`, `color` (`muted`/`tangerine`/`ruby`), `width` (2), `dashed`, `label` | Full-bleed: `x`/`y` ignored, endpoints are in props. |
+| `arrow` | `x1`, `y1`, `x2`, `y2`, `color` (`muted`/`tangerine` = Blue/`ruby` = Deep blue), `width` (2), `dashed`, `label` | Full-bleed: `x`/`y` ignored, endpoints are in props. |
 | `image` | `src` (data: URI), `fit` (`contain`/`cover`/`fill`), `radius`, `alt` | Needs `w`, `h`. The gadget frame only shows `data:` images, so inline the bytes. |
 | `svg` | `markup`, `fit` (`contain`/`stretch`), `background` | Needs `w`, `h`. Markup is sanitised (scripts, `on*`, external links removed). |
 | `logo` | `src`, `alt`, `scale`, `align` (`right` pins the right edge); without `src`: `text` wordmark, `variant` (`dark` black / `light` white) | A logo on one slide; see "Logos". |
 
 **Title highlights.** `highlight` is a comma-separated list of exact,
 case-sensitive phrases (`"Workers, 38%"`); each occurrence in the title is
-recoloured: the accent `#FF5F2E` on white or dark slides, otherwise black or
+recoloured: the accent `#2567D8` on white or dark slides, otherwise black or
 white, whichever reads against the background. Only use it when asked.
 
 **Slide background**: `{ color, inset, dotGrid, coverOrange }`. `color` is
 the fill; `inset: true` draws a cream rounded panel 16px in from the edges
 (and `inset` missing on an older stored slide also draws it); `dotGrid` is a
-dot pattern's opacity (0 = off); `coverOrange` is the orange cover artwork.
+dot pattern's opacity (0 = off); `coverOrange` is the blue cover artwork.
 
 ## Logos
 

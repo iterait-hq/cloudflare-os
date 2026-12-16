@@ -33,7 +33,7 @@ const SAFE_COLOR = /^(?:#[0-9a-f]{3,8}|hsl\([\s,]*\d{1,3}(?:deg)?[\s,]*\d{1,3}%[
 const MAX_COLOR_LENGTH = 40;
 
 /** The colour of a collaborator whose own choice was unusable. */
-export const DEFAULT_COLOR = "#e1632e";
+export const DEFAULT_COLOR = "#348cff";
 
 /** The name of a collaborator who gave none. */
 export const DEFAULT_NAME = "Guest";

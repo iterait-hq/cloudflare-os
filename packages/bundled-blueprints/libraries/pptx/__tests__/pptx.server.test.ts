@@ -506,7 +506,7 @@ describe("PPTX rendering", () => {
       }, {w: 100, h: 50}),
       block("shape", {kind: "rect", fill: "#ffffff", radius: 10}, {w: 100, h: 50}),
       block("image", {alt: "missing"}),
-      block("svg", {markup: "<svg><path/></svg>", background: "#fff4e6"}),
+      block("svg", {markup: "<svg><path/></svg>", background: "#f5f9ff"}),
       block("arrow", {x1: 10, y1: 20, x2: 100, y2: 50, color: "ruby", label: "go", dashed: true, width: 3}),
     ];
     const zip = await readZip(deckToPptx(oneSlide(blocks)));
@@ -524,7 +524,7 @@ describe("PPTX rendering", () => {
     expect(shapeByName(xml, "Block 1 sectionLabel")).toContain(">SECTION</a:t>");
     expect(shapeByName(xml, "Block 2 text")).toContain('sz="1600" b="0" spc="160"');
     const title = shapeByName(xml, "Block 4 title");
-    expect(occurrences(title, '<a:srgbClr val="FF5F2E">')).toBe(2);
+    expect(occurrences(title, '<a:srgbClr val="2567D8">')).toBe(2);
     expect(title).toContain("HOT");
     expect(title).toContain("&amp; cold");
     expect(title).toContain('sz="1600" b="1" spc="160"');
@@ -571,7 +571,7 @@ describe("PPTX rendering", () => {
       return [...title.matchAll(/<a:br>[\s\S]*?<\/a:br>|<a:r>([\s\S]*?)<\/a:r>/g)].map(match => {
         if (match[0].startsWith("<a:br>")) return "<br>";
         const run = /<a:t xml:space="preserve">([\s\S]*?)<\/a:t>/.exec(match[1])![1];
-        return (match[1].includes('<a:srgbClr val="FF5F2E">') ? "*" : "") + run;
+        return (match[1].includes('<a:srgbClr val="2567D8">') ? "*" : "") + run;
       });
     };
     // A match inside an earlier highlight changes nothing; one across its edge ("ar & b") is
@@ -611,14 +611,14 @@ describe("PPTX rendering", () => {
 
   it("renders solid, inset, and cover backgrounds while omitting the former brand-bar SVG", async () => {
     const brandBar = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 12" preserveAspectRatio="none">' +
-      '<defs><linearGradient id="g"><stop stop-color="#FF6633"/><stop offset=".5" stop-color="#F6821F"/>' +
-      '<stop offset="1" stop-color="#FBAD41"/></linearGradient></defs><rect width="1200" height="12" fill="url(#g)"/></svg>';
+      '<defs><linearGradient id="g"><stop stop-color="#2567D8"/><stop offset=".5" stop-color="#3A83F7"/>' +
+      '<stop offset="1" stop-color="#A9CBFF"/></linearGradient></defs><rect width="1200" height="12" fill="url(#g)"/></svg>';
     const zip = await readZip(deckToPptx({slides: [
       {id: "solid", background: {color: "#123456", inset: false}, blocks: [
         block("svg", {markup: brandBar}, {x: 0, y: 663, w: 1200, h: 12}),
       ]},
       {id: "inset", background: {color: "#abcdef", inset: true}, blocks: []},
-      {id: "cover", background: {color: "#f6821f", inset: false, coverOrange: true}, blocks: []},
+      {id: "cover", background: {color: "#3a83f7", inset: false, coverOrange: true}, blocks: []},
     ]}));
     const solid = partText(zip, "ppt/slides/slide1.xml");
     const inset = partText(zip, "ppt/slides/slide2.xml");
@@ -726,7 +726,7 @@ describe("PPTX rendering", () => {
       block("image", {src: dataUrl("jpeg", jpegWithoutScan(2, 4))}),
       block("image", {src: "data:image/gif;base64,R0lGODlh"}),
       block("image", {src: `data:image/svg+xml;base64,${base64(encoder.encode("<svg/>"))}`}),
-      block("svg", {markup: "", background: "#fff4e6"}),
+      block("svg", {markup: "", background: "#f5f9ff"}),
       block("svg", {markup: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2 1"><rect/></svg>', background: "#123456"}),
       block("not-a-real-block", {}),
     ])));
@@ -1397,7 +1397,7 @@ describe("PPTX logo and brand bar", () => {
     expect(dark).toContain('<a:bodyPr wrap="none"');
     expect(dark).toContain(`>${LOGO_DEFAULT_TEXT}</a:t>`);
     expect(dark).toContain('sz="1920" b="1"');
-    expect(dark).not.toContain("F6821F");
+    expect(dark).not.toContain("3A83F7");
     expect(dark.match(/<a:r>/g)).toHaveLength(1);
     const light = shapeByName(xml, "Block 2 logo");
     expect(light).toContain(">Acme Co</a:t>");
@@ -1412,7 +1412,7 @@ describe("PPTX logo and brand bar", () => {
     const zip = await readZip(deckToPptx(oneSlide([block("brandBar", {}, {x: 0, y: 663, w: 1200, h: 12})])));
     const bar = shapeByName(partText(zip, "ppt/slides/slide1.xml"), "Block 1 brandBar");
     expect(bar).toContain("<a:gradFill");
-    for (const color of ["FF6633", "F6821F", "FBAD41"]) expect(bar).toContain(`<a:srgbClr val="${color}">`);
+    for (const color of ["2567D8", "3A83F7", "A9CBFF"]) expect(bar).toContain(`<a:srgbClr val="${color}">`);
     expect(bar).toContain(`<a:off x="0" y="${663 * 10160}"/><a:ext cx="${1200 * 10160}" cy="${12 * 10160}"/>`);
   });
 

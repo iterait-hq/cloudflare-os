@@ -800,7 +800,7 @@ export class Gadget extends DurableObject implements GadgetStub {
     }
     return out;
   }
-  // The orange cover artwork. One copy, shared by the browser renderer
+  // The blue cover artwork. One copy, shared by the browser renderer
   // (which fetches it at boot) and the PowerPoint exporter.
   async getBrandAssets(): Promise<BrandAssets> {
     return { coverOrange: COVER_ORANGE_PNG };

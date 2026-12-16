@@ -74,7 +74,7 @@ describe("sync/server", () => {
     await tick();
     expect(ada.received).toEqual([
       { type: "join", clientId: "ada", name: "Ada", color: "#111111" },
-      { type: "join", clientId: "bob", name: "Guest", color: "#e1632e" },
+      { type: "join", clientId: "bob", name: "Guest", color: "#348cff" },
     ]);
     ada.received.length = 0;
     bob.received.length = 0;

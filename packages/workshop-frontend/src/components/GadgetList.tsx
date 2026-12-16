@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router'
-import { BellSlash, Clock, MagnifyingGlass, Hexagon, DotsThreeVertical, UserPlus, Trash, Info, Star, Pencil, ArrowRight } from '@phosphor-icons/react'
+import { BellSlash, Clock, MagnifyingGlass, DotsThreeVertical, UserPlus, Trash, Info, Star, Pencil, ArrowRight } from '@phosphor-icons/react'
+import { EmbedMark } from './EmbedLogo'
 import { useState, useEffect, useRef } from 'react'
 import { DropdownMenu, Dialog, Button, useKumoToastManager } from '@cloudflare/kumo'
 import { useUnreadState } from '../features/notifications/UnreadStateBridge'
@@ -10,7 +11,7 @@ import { WorkspaceMetadataWithTimestamps, BlueprintPublicInfo, Overseer, AiChatA
 import { WorkspaceNotificationsMenu } from '../features/notifications/WorkspaceNotificationsMenu'
 import { describeMute } from '../features/notifications/notificationMute'
 import ShareModal from '../ShareModal'
-import { BindingBadge, getGradient as getBlueprintGradient, uniqueBindingBadges } from './BlueprintCard'
+import { BindingBadge, uniqueBindingBadges } from './BlueprintCard'
 import { MENU_CONTENT, MENU_ITEM, MENU_ITEM_DANGER } from './menuStyles'
 import { BlueprintPreviewImage } from './BlueprintPreviewImage'
 import DeleteConfirmationDialog from './DeleteConfirmationDialog'
@@ -526,14 +527,13 @@ function HomeFeaturedBlueprintCard({
       />
       <div className="pointer-events-none relative z-20 flex flex-1 flex-col p-2.5">
         <BlueprintPreviewImage
-          blueprintId={blueprint.id}
           title={blueprint.metadata.title}
           screenshotUrl={blueprint.screenshotUrl}
           className="mb-3"
         />
         <div className="flex min-w-0 items-start gap-2 px-1 pb-1">
-          <div className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br ${getBlueprintGradient(blueprint.id)}`}>
-            <Hexagon size={13} className="text-white/75" weight="bold" />
+          <div className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-kumo-brand`}>
+            <EmbedMark size={13} className="text-white" />
           </div>
           <div className="min-w-0 flex-1">
             <p className="m-0 truncate text-[13px] leading-[18px] font-semibold tracking-[-0.25px] text-kumo-default">

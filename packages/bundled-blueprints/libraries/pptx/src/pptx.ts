@@ -254,20 +254,20 @@ const MAX_IMAGE_PIXELS = 16777216;
 const MAX_TOTAL_IMAGE_PIXELS = 67108864;
 
 const COLORS = {
-  page: "F5F1EB",
-  surface: "FFF9EF",
-  surfaceSoft: "FFF4E6",
-  text: "2B0B05",
-  muted: "7B6254",
-  subtle: "A89082",
-  border: "EAD6C4",
-  borderLight: "F2E3D5",
-  orange: "FF5F2E",
-  ruby: "FF6633",
-  tangerine: "F6821F",
-  mango: "FBAD41",
+  page: "F5F5F7",
+  surface: "FFFFFF",
+  surfaceSoft: "F5F9FF",
+  text: "171719",
+  muted: "5D5D5D",
+  subtle: "707070",
+  border: "E3E3E3",
+  borderLight: "EBEBEB",
+  accent: "2567D8",
+  ruby: "2567D8",
+  tangerine: "3A83F7",
+  mango: "A9CBFF",
 };
-const HIGHLIGHT_COLOR = {rgb: COLORS.orange, alpha: 1};
+const HIGHLIGHT_COLOR = {rgb: COLORS.accent, alpha: 1};
 
 
 // Normalizes CR/CRLF to LF and replaces characters XML 1.0 cannot carry (controls, lone
@@ -1517,7 +1517,7 @@ function* renderSectionLabel(state: RenderState, block: PreparedBlock, name: str
   const box = blockBox({...block, w: width}, width, 14);
   const style = {
     fontSize: 10, weight: 600, letterSpacing: "0.05em", lineHeight: 1,
-    color: parseColor("#FF6633"), align: "left",
+    color: parseColor("#2567D8"), align: "left",
   };
   yield* textShapeXml(state, name, box, style, {text: props.text ?? ""}, {wrap: false});
 }
@@ -1560,7 +1560,7 @@ function* renderTitle(state: RenderState, block: PreparedBlock, name: string): G
     weight: props.weight || 900,
     letterSpacing,
     lineHeight,
-    color: parseColor(props.color, "#2B0B05"),
+    color: parseColor(props.color, "#171719"),
     align: "left",
   }, {text, highlightMarks: props.highlightMarks, highlightColor: parseColor(props.highlightColor)}, {autofit: block.h == null && "grow", title: takeTitle(state)});
 }
@@ -1576,7 +1576,7 @@ function* renderSubtitle(state: RenderState, block: PreparedBlock, name: string)
     fontSize,
     weight: props.weight || 500,
     lineHeight,
-    color: parseColor(props.color, "#7B6254"),
+    color: parseColor(props.color, "#5D5D5D"),
     align: "left",
   }, {text}, {autofit: block.h == null && "grow"});
 }
@@ -1655,7 +1655,7 @@ function* renderCard(state: RenderState, block: PreparedBlock, name: string): Ge
   if (props.eyebrow) {
     yield* textShapeXml(state, `${name} eyebrow`, boxFromPixels(x, y, width, eyebrowHeight), {
       fontSize: 10, weight: 600, letterSpacing: "0.05em", lineHeight: 1.2,
-      color: parseColor("#FF6633"), align: "left",
+      color: parseColor("#2567D8"), align: "left",
     }, {text: props.eyebrow});
     y += eyebrowHeight + 12;
   }
@@ -1720,9 +1720,9 @@ function* renderTonePill(state: RenderState, block: PreparedBlock, name: string)
   const props = block.props;
   const tone = ({
     neutral: "#747474",
-    tangerine: "#F6821F",
-    ruby: "#FF6633",
-  } as Record<string, string>)[String(props.tone)] || "#F6821F";
+    tangerine: "#3A83F7",
+    ruby: "#2567D8",
+  } as Record<string, string>)[String(props.tone)] || "#3A83F7";
   // An intrinsic inline-block in the browser: the wrapper's w/h size only the wrapper around it.
   // CSS letter-spacing also follows the last letter. Height: 5px padding around one line at the
   // inherited line-height. The text is centred: a roundRect's text area is inset by its corners,
@@ -1746,7 +1746,7 @@ function* renderTonePill(state: RenderState, block: PreparedBlock, name: string)
 
 function renderDivider(state: RenderState, block: PreparedBlock, name: string): string {
   return shapeXml(state, name, blockBox(block, 400, 2), {
-    fill: solidFill(parseColor(block.props.color, "#EAD6C4"), opacity(block.props.opacity, 1)),
+    fill: solidFill(parseColor(block.props.color, "#E3E3E3"), opacity(block.props.opacity, 1)),
   });
 }
 
@@ -1829,15 +1829,15 @@ function* renderPlaceholder(state: RenderState, name: string, block: PreparedBlo
   const box = blockBox(block, defaultWidth, defaultHeight);
   const fill = background
     ? solidFill(parseColor(background))
-    : solidFill(parseColor("#7B6254"), 0.06);
+    : solidFill(parseColor("#5D5D5D"), 0.06);
   yield* textShapeXml(state, name, box, {
     fontSize: 11, weight: 700, letterSpacing: "0.08em", lineHeight: 1.2,
-    color: parseColor("#A89082"), align: "center",
+    color: parseColor("#707070"), align: "center",
   }, {text: text.toUpperCase()}, {
     preset: "roundRect",
     radius: 2,
     fill,
-    line: lineXml(parseColor("#7B6254"), 1, true, 0.35),
+    line: lineXml(parseColor("#5D5D5D"), 1, true, 0.35),
     anchor: "middle",
     insets: {left: 8, right: 8, top: 4, bottom: 4},
   });
@@ -1881,8 +1881,8 @@ function* renderImage(state: RenderState, block: PreparedBlock, name: string): G
 function arrowColor(value: unknown): Color | null {
   return parseColor(({
     muted: "#747474",
-    tangerine: "#F6821F",
-    ruby: "#FF6633",
+    tangerine: "#3A83F7",
+    ruby: "#2567D8",
   } as Record<string, string>)[String(value)] || "#747474");
 }
 
@@ -2002,9 +2002,9 @@ function* renderBlockXml(state: RenderState, block: PreparedBlock, blockIndex: n
     case "brandBar":
       yield shapeXml(state, name, blockBox(block, 1200, 12), {
         fill: gradientFill([
-          {position: 0, color: "#FF6633"},
-          {position: 50000, color: "#F6821F"},
-          {position: 100000, color: "#FBAD41"},
+          {position: 0, color: "#2567D8"},
+          {position: 50000, color: "#3A83F7"},
+          {position: 100000, color: "#A9CBFF"},
         ], 0),
       });
       break;
@@ -2014,7 +2014,7 @@ function* renderBlockXml(state: RenderState, block: PreparedBlock, blockIndex: n
 }
 
 function slideBackgroundXml(background: PreparedBackground | null): string {
-  const color = parseColor(background?.color, "#F5F1EB");
+  const color = parseColor(background?.color, "#F5F5F7");
   return `<p:bg><p:bgPr>${solidFill(color)}<a:effectLst/></p:bgPr></p:bg>`;
 }
 
@@ -2033,8 +2033,8 @@ function* slideXml(slide: PreparedSlide): Generator<string, void, unknown> {
     yield shapeXml(state, "Inset surface", boxFromPixels(16, 16, 1168, 643), {
       preset: "roundRect",
       radius: 16,
-      fill: solidFill(parseColor("#FFF9EF")),
-      line: lineXml(parseColor("#F2E3D5"), 1),
+      fill: solidFill(parseColor("#FFFFFF")),
+      line: lineXml(parseColor("#EBEBEB"), 1),
     });
   }
   for (let i = 0; i < slide.blocks.length; ++i) yield* renderBlockXml(state, slide.blocks[i], i);
@@ -2189,10 +2189,10 @@ function themeXml() {
     '<a:themeElements><a:clrScheme name="Workspace">' +
     '<a:dk1><a:sysClr val="windowText" lastClr="000000"/></a:dk1>' +
     '<a:lt1><a:sysClr val="window" lastClr="FFFFFF"/></a:lt1>' +
-    '<a:dk2><a:srgbClr val="2B0B05"/></a:dk2><a:lt2><a:srgbClr val="F5F1EB"/></a:lt2>' +
-    '<a:accent1><a:srgbClr val="FF6633"/></a:accent1><a:accent2><a:srgbClr val="F6821F"/></a:accent2>' +
-    '<a:accent3><a:srgbClr val="FBAD41"/></a:accent3><a:accent4><a:srgbClr val="747474"/></a:accent4>' +
-    '<a:accent5><a:srgbClr val="0A95FF"/></a:accent5><a:accent6><a:srgbClr val="9B3FF6"/></a:accent6>' +
+    '<a:dk2><a:srgbClr val="171719"/></a:dk2><a:lt2><a:srgbClr val="F5F5F7"/></a:lt2>' +
+    '<a:accent1><a:srgbClr val="2567D8"/></a:accent1><a:accent2><a:srgbClr val="3A83F7"/></a:accent2>' +
+    '<a:accent3><a:srgbClr val="A9CBFF"/></a:accent3><a:accent4><a:srgbClr val="747474"/></a:accent4>' +
+    '<a:accent5><a:srgbClr val="1F9D77"/></a:accent5><a:accent6><a:srgbClr val="8B5FBF"/></a:accent6>' +
     '<a:hlink><a:srgbClr val="0563C1"/></a:hlink><a:folHlink><a:srgbClr val="954F72"/></a:folHlink>' +
     '</a:clrScheme><a:fontScheme name="Arial">' +
     '<a:majorFont><a:latin typeface="Arial"/><a:ea typeface="Arial"/><a:cs typeface="Arial"/>' +

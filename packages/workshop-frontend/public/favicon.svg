@@ -1,9 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Cloudflare OS">
-  <path
-    d="M32 8 52.8 20v24L32 56 11.2 44V20L32 8Z"
-    fill="none"
-    stroke="#ff4801"
-    stroke-width="7"
-    stroke-linejoin="round"
-  />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="180 180 900 900" role="img" aria-label="Embed OS">
+  <style>
+    path { fill: #000; }
+    @media (prefers-color-scheme: dark) { path { fill: #fff; } }
+  </style>
+  <path d="M590 205H624L665 246V513H700L890 328L938 374L739 574H590Z" />
+  <path d="M364 328L556 518V673H208V646L250 604H492V551L316 375Z" />
+  <path d="M698 604H1004L1046 646V673H763V726L932 896L882 944L698 759Z" />
+  <path d="M516 703H665V1015L624 1058H590V768H551L363 948L314 900Z" />
 </svg>

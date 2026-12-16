@@ -20,7 +20,6 @@ import {
   UsersThree,
   Key,
   Plugs,
-  Hexagon,
 } from '@phosphor-icons/react'
 import AddModelModal from './AddModelModal'
 import { cacheSelectedModel } from './modelSelection'
@@ -32,7 +31,7 @@ import { compressAvatar, avatarBlobUrl } from './avatarUtils'
 import { invalidateAvatarCache } from './useAvatar'
 import { useTheme } from './ThemeContext'
 import { useSiteName } from './ServerConfigContext'
-import SiteLogo from './components/SiteLogo'
+import SiteBrand from './components/SiteBrand'
 import { useDocumentTitle } from './useDocumentTitle'
 import { AccountsSubscriberAdapter } from './accountsSubscriber'
 import { openConnectWindow } from './connectHandoff'
@@ -395,12 +394,7 @@ export default function OnboardingWizard({
             mounted ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-1'
           }`}
         >
-          <SiteLogo size={22}>
-            <Hexagon size={22} className="text-kumo-brand" weight="bold" />
-          </SiteLogo>
-          <span className="text-base font-semibold tracking-tight text-kumo-default">
-            {siteName}
-          </span>
+          <SiteBrand size={26} className="text-base" />
         </div>
 
         {/* Header */}

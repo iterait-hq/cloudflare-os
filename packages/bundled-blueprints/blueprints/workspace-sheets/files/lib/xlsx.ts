@@ -32,7 +32,7 @@ const EMU_PER_PIXEL = 9525;
 const ROW_HEADER_PIXELS = 44;
 const COLUMN_HEADER_PIXELS = 22;
 const XL_CHART_TYPES = new Set<unknown>(["line", "area", "pie", "stackedBar"]);
-const XL_CHART_COLORS = ["E1632E", "3478C7", "1F9D77", "8B5FBF", "C49324", "C4566A"];
+const XL_CHART_COLORS = ["3A83F7", "1F9D77", "8B5FBF", "C49324", "C4566A", "5D5D5D"];
 const HYPERLINK_FMT: CellFmt = { c: "#2f6fd1", u: true }; // the grid's link ink (--link)
 const ERROR_INK = "#d0473f"; // the grid's error ink (--bad)
 /** How the grid shows a cell beyond its format: as a link, an error (red, centred), a boolean (centred) or right-to-left text (still left-aligned). */

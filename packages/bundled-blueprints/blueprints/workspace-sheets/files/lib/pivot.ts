@@ -123,7 +123,7 @@ export function buildPivotOutput(pivot: PivotSettings, source: SheetMeta | undef
   }
   const cells: CellMap = {}, put = (row: number, column: number, value: string | number, fmt: CellFmt | null = null) => { cells[rcToRef(row, column)] = { value: typeof value === "number" ? storedValueOf(value) : String(value ?? ""), fmt, version: 1 }; };
   const label = literalText;
-  const headerFmt = { b: true, bg: "#e1632e", c: "#ffffff" };
+  const headerFmt = { b: true, bg: "#2567d8", c: "#ffffff" };
   const rowHeaderFmt = { b: true, bg: "#fff7f2", c: "#3f332e" };
   const totalFmt = { b: true, bg: "#fde9dc", c: "#3f332e" };
   put(0, 0, label(pivot.rowField || "Rows"), headerFmt);

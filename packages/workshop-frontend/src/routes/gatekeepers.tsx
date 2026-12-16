@@ -7,10 +7,10 @@ import {
   ArrowsClockwise,
   Plus,
   CaretRight,
-  Hexagon,
   ShieldCheck,
   Plugs,
 } from '@phosphor-icons/react'
+import { EmbedMark } from '../components/EmbedLogo'
 import ViewToggle from '../components/ViewToggle'
 import { useAuthenticatedApi } from '../AuthContext'
 import { refreshGatekeeperApps } from '../useGatekeeperApps'
@@ -131,7 +131,7 @@ function ConnectorCard({
     <span
       className={`shrink-0 rounded-full px-1.5 py-0.5 text-[10px] leading-3 font-semibold uppercase tracking-[0.4px] ${
         badge.tone === 'new'
-          ? 'bg-[rgba(255,72,1,0.10)] text-kumo-brand'
+          ? 'bg-kumo-brand/10 text-kumo-brand'
           : 'bg-kumo-tint text-kumo-subtle'
       }`}
     >
@@ -429,7 +429,7 @@ function ConnectorsHeroDiagram({
 
       <div className="absolute left-[268px] top-[58px] z-10 flex h-[52px] w-[172px] items-center gap-2 rounded-2xl border border-kumo-line bg-kumo-elevated pl-2 pr-4">
         <div className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-kumo-base text-kumo-brand">
-          <Hexagon size={17} weight="bold" />
+          <EmbedMark size={17} />
         </div>
         <span className="relative -top-px min-w-0 truncate text-base leading-5 font-semibold tracking-tight text-kumo-default">
           {siteName}

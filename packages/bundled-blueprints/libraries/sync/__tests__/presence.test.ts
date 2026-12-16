@@ -112,9 +112,9 @@ describe("collaborators", () => {
 
   it("bounds and defaults what a client says about itself", () => {
     expect(normalizeCollaborator({ clientId: "c1", name: "  Ada  ", color: "hsl(10 62% 48%)" })).toEqual({ clientId: "c1", name: "Ada", color: "hsl(10 62% 48%)" });
-    expect(normalizeCollaborator({ clientId: "c1", name: "", color: "url(javascript:x)" })).toEqual({ clientId: "c1", name: "Guest", color: "#e1632e" });
-    expect(normalizeCollaborator(null)).toEqual({ clientId: "", name: "Guest", color: "#e1632e" });
-    expect(normalizeCollaborator({ clientId: "x".repeat(200), name: "n".repeat(50) })).toEqual({ clientId: "x".repeat(100), name: "n".repeat(40), color: "#e1632e" });
+    expect(normalizeCollaborator({ clientId: "c1", name: "", color: "url(javascript:x)" })).toEqual({ clientId: "c1", name: "Guest", color: "#348cff" });
+    expect(normalizeCollaborator(null)).toEqual({ clientId: "", name: "Guest", color: "#348cff" });
+    expect(normalizeCollaborator({ clientId: "x".repeat(200), name: "n".repeat(50) })).toEqual({ clientId: "x".repeat(100), name: "n".repeat(40), color: "#348cff" });
     expect(normalizeCollaborator({ clientId: "c1", color: "hsl(10deg, 62%, 48%)" }).color).toBe("hsl(10deg, 62%, 48%)");
   });
 
@@ -122,8 +122,8 @@ describe("collaborators", () => {
     // Long runs of spaces are what made the old separator pattern backtrack polynomially.
     const hostile = `hsl(1${" ".repeat(20_000)}x${" ".repeat(20_000)}x${" ".repeat(20_000)}x`;
     const started = performance.now();
-    expect(normalizeCollaborator({ clientId: "c1", color: hostile }).color).toBe("#e1632e");
-    expect(normalizeCollaborator({ clientId: "c1", color: `hsl(1 ${" ".repeat(30)}50% 50% x` }).color).toBe("#e1632e");
+    expect(normalizeCollaborator({ clientId: "c1", color: hostile }).color).toBe("#348cff");
+    expect(normalizeCollaborator({ clientId: "c1", color: `hsl(1 ${" ".repeat(30)}50% 50% x` }).color).toBe("#348cff");
     expect(performance.now() - started).toBeLessThan(500);
   });
 });

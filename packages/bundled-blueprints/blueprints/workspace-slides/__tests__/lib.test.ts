@@ -8,7 +8,7 @@ import type { DeckLogo, Slide } from "../files/lib/protocol.ts";
 // The pure rules the browser renderer and the PowerPoint export share: where logos go, which
 // colour a title highlight gets, and the editor's zoom math.
 
-const COVER = { color: "#F6821F", inset: false, coverOrange: true };
+const COVER = { color: "#3A83F7", inset: false, coverOrange: true };
 const slide = (background: Slide["background"]): Slide => ({ id: "s", background, blocks: [] });
 // The slide point under a screen point (relative to the stage's centre).
 const at = (view: ZoomView, x: number, y: number) => [(x - view.panX) / view.scale, (y - view.panY) / view.scale];
@@ -20,7 +20,7 @@ describe("title highlight colour", () => {
     expect(highlightColorFor({ color: "#000000", inset: false }, "#FFFFFF")).toBe(HIGHLIGHT_ACCENT);
   });
 
-  it("picks black for a white title on the orange cover, where the accent all but vanishes", () => {
+  it("picks black for a white title on the blue cover, where the accent all but vanishes", () => {
     expect(contrastRatio(HIGHLIGHT_ACCENT, slideBackdrop(COVER))).toBeLessThan(1.5);
     const color = highlightColorFor(COVER, "#FFFFFF");
     expect(color).toBe("#000000");
@@ -29,15 +29,15 @@ describe("title highlight colour", () => {
 
   it("goes by the slide's own colour, and never picks the title's own colour", () => {
     // A slide painted in the accent: white text gets black, black text gets white.
-    expect(highlightColorFor({ color: "#FF5F2E", inset: false }, "#FFFFFF")).toBe("#000000");
+    expect(highlightColorFor({ color: "#2567D8", inset: false }, "#FFFFFF")).toBe("#000000");
     expect(highlightColorFor({ color: "#1A1A1A", inset: false }, "#FFFFFF")).toBe(HIGHLIGHT_ACCENT);
-    expect(highlightColorFor({ color: "#FF5F2E", inset: false }, "#000000")).toBe("#FFFFFF");
+    expect(highlightColorFor({ color: "#2567D8", inset: false }, "#000000")).toBe("#FFFFFF");
   });
 
   it("reads the backdrop as the inset surface when it is on", () => {
-    expect(slideBackdrop({ color: "#000000" })).toBe("#FFF9EF");
-    expect(slideBackdrop(undefined)).toBe("#FFF9EF");
-    expect(slideBackdrop({ color: "not a colour", inset: false })).toBe("#F5F1EB");
+    expect(slideBackdrop({ color: "#000000" })).toBe("#FFFFFF");
+    expect(slideBackdrop(undefined)).toBe("#FFFFFF");
+    expect(slideBackdrop({ color: "not a colour", inset: false })).toBe("#F5F5F7");
   });
 });
 

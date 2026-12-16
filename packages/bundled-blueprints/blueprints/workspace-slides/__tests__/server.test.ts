@@ -102,7 +102,7 @@ describe("seeding", () => {
     expect(deck.themeVersion).toBe("workspace.2");
     expect(deck.slides).toHaveLength(1);
     const [cover] = deck.slides;
-    expect(cover!.background).toEqual({ color: "#F6821F", inset: false, coverOrange: true });
+    expect(cover!.background).toEqual({ color: "#3A83F7", inset: false, coverOrange: true });
     expect(cover!.blocks.map((b) => b.type)).toEqual(["title"]);
     expect(storage.data.get("meta")).toMatchObject({ v: 2, order: [cover!.id], rev: 0 });
     expect(storage.data.has(`s:${cover!.id}`)).toBe(true);
@@ -238,7 +238,7 @@ describe("slide layouts", () => {
   it("builds each layout's slide, with fresh ids, for the agent to fill in", async () => {
     const { gadget } = await loadGadget();
     const title = await gadget.getSlide(await gadget.addSlide(null, { layout: "title" }));
-    expect(title!.background).toEqual({ color: "#F6821F", inset: false, coverOrange: true });
+    expect(title!.background).toEqual({ color: "#3A83F7", inset: false, coverOrange: true });
     expect(shape(title)).toEqual([["title", 33, 245]]);
     expect(title!.blocks[0]!.props).toMatchObject({ text: "[TITLE]", highlight: "" });
 
@@ -489,7 +489,7 @@ describe("asset sweep", () => {
 const legacy = () => ({
   themeVersion: "workspace.1",
   slides: [
-    { id: "s1", background: { color: "#F6821F", inset: false, coverOrange: true }, blocks: [
+    { id: "s1", background: { color: "#3A83F7", inset: false, coverOrange: true }, blocks: [
       { id: "b1", type: "logo", x: 36, y: 56, w: 267, props: { variant: "light", scale: 1, text: "Acme", accentDot: true } },
       { id: "b2", type: "title", x: 33, y: 197, w: 687, props: { text: "My old deck", fontSize: 58 } },
     ] },

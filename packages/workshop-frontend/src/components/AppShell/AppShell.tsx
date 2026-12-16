@@ -4,6 +4,7 @@ import { List, X } from '@phosphor-icons/react'
 import TopBarNotice from '../../TopBarNotice'
 import ReconnectingChip from '../ReconnectingChip'
 import { useConnectionLost } from '../../RpcContext'
+import { useServerConfig } from '../../ServerConfigContext'
 import Sidebar from './Sidebar'
 import CommandPalette from './CommandPalette'
 import { OPEN_COMMAND_PALETTE_EVENT } from './commandPaletteBus'
@@ -35,6 +36,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   const drawerRef = useRef<HTMLDivElement>(null)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
   const connectionLost = useConnectionLost()
+  const hasNotice = Boolean(useServerConfig()?.announcement?.trim())
 
   const toggleCollapsed = useCallback(() => {
     setCollapsed((prev) => {
@@ -107,7 +109,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   }, [])
 
   return (
-    <div className="flex h-full min-h-0 w-full overflow-hidden bg-kumo-base">
+    <div className="flex h-full min-h-0 w-full overflow-hidden bg-kumo-elevated">
       {/* Desktop sidebar — hidden on mobile in favor of the drawer. */}
       <div className="hidden h-full md:flex">
         <Sidebar collapsed={collapsed} onToggleCollapsed={toggleCollapsed} />
@@ -134,16 +136,20 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         </>
       )}
 
-      {/* Main column */}
+      {/* Main column: a white panel floating on the app frame. Full-bleed on phones. */}
       <div
-        className="flex min-w-0 flex-1 flex-col"
+        className="flex min-w-0 flex-1 flex-col overflow-hidden bg-kumo-base md:my-2 md:mr-2 md:rounded-xl md:border md:border-kumo-line md:shadow-xs"
         inert={mobileOpen ? true : undefined}
         aria-hidden={mobileOpen ? true : undefined}
       >
-        {/* Top bar. Same height as the sidebar's brand row (h-14) so they read as one continuous
-            chrome strip across the top. Mostly empty — carries the mobile hamburger on the left,
+        {/* Top bar. With the panel's 8px inset it ends level with the sidebar's brand row. On
+            desktop it shows only while it has something to say. It carries the mobile hamburger on the left,
             any admin TopBarNotice centered, and the reconnecting chip on the right. */}
-        <div className="relative flex h-14 shrink-0 items-center justify-between border-b border-kumo-line bg-kumo-base px-3">
+        <div
+          className={`relative flex h-14 shrink-0 items-center justify-between border-b border-kumo-line bg-kumo-base px-3 md:h-12 ${
+            connectionLost || hasNotice ? '' : 'md:hidden'
+          }`}
+        >
           <button
             type="button"
             ref={menuButtonRef}

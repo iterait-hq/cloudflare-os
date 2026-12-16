@@ -134,9 +134,9 @@ const STYLES = `
   --press: rgba(24,24,32,0.085);
   --line: rgba(24,24,32,0.08);
   --line-strong: rgba(24,24,32,0.15);
-  --accent: #e1632e;
-  --accent-soft: rgba(225,99,46,0.12);
-  --selection: rgba(225,99,46,0.2);
+  --accent: #348cff;
+  --accent-soft: rgba(52,140,255,0.12);
+  --selection: rgba(52,140,255,0.2);
   --code-bg: rgba(24,24,32,0.05);
   --tip-bg: #1d1d21;
   --tip-text: #f4f4f5;
@@ -154,8 +154,8 @@ const STYLES = `
   --cell-sel: color-mix(in srgb, var(--accent) 8%, transparent);
   --filter-row: color-mix(in srgb, var(--accent) 4.5%, var(--bg));
   --link: #2f6fd1;
-  --ref: #3478c7;
-  --ref-soft: rgba(52,120,199,0.12);
+  --ref: #8b5cf6;
+  --ref-soft: rgba(139,92,246,0.12);
 }
 @media screen and (prefers-color-scheme: dark) {
   :root:not(.document-export) {
@@ -171,9 +171,9 @@ const STYLES = `
     --press: rgba(255,255,255,0.1);
     --line: rgba(255,255,255,0.08);
     --line-strong: rgba(255,255,255,0.15);
-    --accent: #f0743d;
-    --accent-soft: rgba(240,116,61,0.16);
-    --selection: rgba(240,116,61,0.32);
+    --accent: #348cff;
+    --accent-soft: rgba(52,140,255,0.16);
+    --selection: rgba(52,140,255,0.32);
     --code-bg: rgba(255,255,255,0.07);
     --tip-bg: #f1f1f3;
     --tip-text: #19191c;
@@ -182,8 +182,8 @@ const STYLES = `
     --head-bg: #1e1e22;
     --cell-sel: color-mix(in srgb, var(--accent) 13%, transparent);
     --link: #7aa7ec;
-    --ref: #6aa5dd;
-    --ref-soft: rgba(106,165,221,0.16);
+    --ref: #a78bfa;
+    --ref-soft: rgba(167,139,250,0.16);
   }
 }
 
@@ -2904,7 +2904,7 @@ function pivotFilterMultiSelect(sheetId: string, pivot: PivotSettings): HTMLDivE
 // ===========================================================================
 let selectedChartId: string | null = null;
 let newChartId: string | null = null; // a just-created chart pops in once
-const CHART_COLORS = ["#e1632e", "#3478c7", "#1f9d77", "#8b5fbf", "#c49324", "#c4566a"];
+const CHART_COLORS = ["#3a83f7", "#1f9d77", "#8b5fbf", "#c49324", "#c4566a", "#5d5d5d"];
 function sheetCharts(): Chart[] { return curSheet().charts || (curSheet().charts = []); }
 const MAX_RANGE_CELLS = 200000; // mirrors the server's bound on chart and pivot ranges
 // "A1:C9" as a rectangle, without bounds (used when moving ranges with inserted rows).

@@ -3,7 +3,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useKumoToastManager } from "@cloudflare/kumo";
 import { ChatComposer } from "../features/chat/composer/ChatComposer";
-import MeshBackground from "../components/MeshBackground";
+import DotBackground from "../components/DotBackground";
 import HomeTaskSuggestions from "../components/AppShell/HomeTaskSuggestions";
 import { UpdateAvailableNotice } from "../features/deployment-updates/UpdateAvailableNotice";
 import { useAuthenticatedApi } from "../AuthContext";
@@ -177,12 +177,9 @@ export function HomePageContent({ prompt }: HomeSearch) {
   );
 
   return (
-    // Flat enterprise treatment: no mesh, no watermark hexagon, no prompt-glow. The AppShell's
-    // <main> already supplies a faint dotted grid as the page background.
     <div className="relative isolate flex min-h-full w-full flex-col items-center justify-start px-4 pb-16 pt-10 sm:px-8 sm:pt-16 lg:pt-24">
       <UpdateAvailableNotice />
-      {/* The brand hex mesh, restored and de-warmed for the new system: a gentle perspective hex
-          grid receding upward. Masked to fade out before the composer so it stays a quiet backdrop. */}
+      {/* The Embed dot field, masked to fade out by the composer so it stays a quiet backdrop. */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[460px] overflow-hidden"
@@ -193,7 +190,7 @@ export function HomePageContent({ prompt }: HomeSearch) {
             "linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 45%, rgba(0,0,0,0) 95%)",
         }}
       >
-        <MeshBackground />
+        <DotBackground />
       </div>
       <div className="flex w-full max-w-2xl flex-col items-stretch gap-8">
         {/* Hero */}

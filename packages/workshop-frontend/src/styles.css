@@ -5,9 +5,12 @@
 
 @theme {
   /* ===== FONTS ===== */
-  --font-sans: "FT Kunst Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI",
-    "Roboto", "Helvetica Neue", sans-serif;
-  --font-mono: "Apercu Mono Pro", "SF Mono", Menlo, Monaco, Consolas, monospace;
+  /* Embed uses two weights only: regular and medium. */
+  --font-weight-semibold: 500;
+  --font-weight-bold: 500;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter",
+    "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
 
   /* ===== TEXT SIZES (restore Tailwind defaults, overriding Kumo's 12/13/14/16px) ===== */
   --text-xs: 0.75rem;
@@ -20,76 +23,76 @@
   --text-lg--line-height: 1.75rem;
 
   /* ===== KUMO SEMANTIC COLOR OVERRIDES =====
-     Near-neutral, barely-warm greys for every surface, border, and neutral text. The brand orange
-     is reserved for *intent only* (active item, links, primary action, focus) so it actually pops.
-     This is the single biggest lever between a "consumer/playground" feel and an enterprise one. */
+     The Embed design system: white surfaces, a neutral grey ramp and one light blue for buttons,
+     links and controls. Solid buttons are near-black. */
 
-  /* Background tokens — near-white neutrals with a faint warm undertone */
-  --color-kumo-base: #fcfcfb;
-  --color-kumo-elevated: #f8f8f7;
-  --color-kumo-tint: #f3f3f1;
-  --color-kumo-overlay: #fbfbfa;
-  --color-kumo-recessed: #efeeec;
+  /* Background tokens — white, with #fdfdfd for the app frame */
+  --color-kumo-base: #ffffff;
+  --color-kumo-elevated: #fdfdfd;
+  --color-kumo-tint: #f5f5f5;
+  --color-kumo-overlay: #ffffff;
+  --color-kumo-recessed: #f7f7f7;
   --color-kumo-control: #ffffff;
-  --color-kumo-contrast: #14110f;
-  --color-kumo-fill: #e8e7e4;
-  --color-kumo-fill-hover: #dededb;
-  --color-kumo-interact: #cac8c3;
+  --color-kumo-contrast: #292929;
+  --color-kumo-strong: #3a3a3a;
+  --color-kumo-fill: #f0f0f0;
+  --color-kumo-fill-hover: #ebebeb;
+  --color-kumo-interact: #d6d6d6;
 
-  /* Brand — warm orange accent (intent only) */
-  --color-kumo-brand: #ff4801;
-  --color-kumo-brand-hover: #e03f00;
+  /* Brand — Embed blue */
+  --color-kumo-brand: #348cff;
+  --color-kumo-brand-hover: #2e7be0;
 
   /* Border / line tokens — neutral hairlines */
-  --color-kumo-line: #1411100f;
-  --color-kumo-ring: #cac8c3;
+  --color-kumo-line: #ebebeb;
+  --color-kumo-ring: #d6d6d6;
 
   /* Chat surface tokens */
-  --color-kumo-bubble-user: #f1f0ee;
+  --color-kumo-bubble-user: #f5f5f5;
 
-  /* Status tints — keep functional colors, warm the tints */
-  --color-kumo-info: oklch(62.3% 0.214 259.815);
-  --color-kumo-info-tint: oklch(90% 0.06 250);
-  --color-kumo-warning: oklch(79.5% 0.184 86.047);
-  --color-kumo-warning-tint: oklch(92% 0.08 85);
-  --color-kumo-danger: oklch(63.7% 0.237 25.331);
-  --color-kumo-danger-tint: oklch(92% 0.06 25);
-  --color-kumo-success: oklch(72.3% 0.219 149.579);
-  --color-kumo-success-tint: oklch(92% 0.08 150);
+  /* Status */
+  --color-kumo-info: #348cff;
+  --color-kumo-info-tint: #e8f1ff;
+  --color-kumo-warning: #f59e0b;
+  --color-kumo-warning-tint: #fff8eb;
+  --color-kumo-danger: #d92d20;
+  --color-kumo-danger-tint: #fff5f5;
+  --color-kumo-success: #15803d;
+  --color-kumo-success-tint: #f2fbf5;
 
   /* Tooltip */
-  --color-kumo-tip-shadow: #14111014;
+  --color-kumo-tip-shadow: #00000014;
   --color-kumo-arrow-edge: var(--color-kumo-line);
   --color-kumo-arrow-stroke: transparent;
 
-  /* Text color tokens — near-neutral greys (faint warm undertone, no brown) */
-  --text-color-kumo-default: #1c1a18;
-  --text-color-kumo-default-hover: #100f0d;
+  /* Text color tokens */
+  --text-color-kumo-default: #292929;
+  --text-color-kumo-default-hover: #1c1c1c;
   --text-color-kumo-inverse: #ffffff;
-  --text-color-kumo-strong: #100f0d;
-  --text-color-kumo-subtle: oklch(52% 0.006 60);
-  --text-color-kumo-inactive: oklch(66% 0.005 60);
-  --text-color-kumo-brand: #ff4801;
-  --text-color-kumo-link: #ff4801;
-  --text-color-kumo-success: oklch(72.3% 0.219 149.579);
-  --text-color-kumo-danger: oklch(63.7% 0.237 25.331);
-  --text-color-kumo-warning: oklch(47.6% 0.114 61.907);
+  --text-color-kumo-strong: #292929;
+  --text-color-kumo-subtle: #5d5d5d;
+  --text-color-kumo-inactive: #707070;
+  --text-color-kumo-brand: #348cff;
+  --text-color-kumo-link: #348cff;
+  --text-color-kumo-success: #16713f;
+  --text-color-kumo-danger: #b42318;
+  --text-color-kumo-warning: #b54708;
 
   /* ===== CUSTOM BRAND TOKENS (for direct use alongside Kumo tokens) ===== */
-  --color-accent-100: #ff4801;
-  --color-accent-200: #ff7038;
-  --color-background-100: #fcfcfb;
-  --color-background-200: #f8f8f7;
-  --color-background-300: #f3f3f1;
-  --color-foreground-100: #100f0d;
-  --color-foreground-200: #100f0d;
-  --color-foreground-300: #1c1a18;
-  --color-border-100: #e8e7e4;
-  --color-border-100-50: #e8e7e480;
-  --color-selection-bg: #ffe9e0;
-  --color-selection-text: #ff500a;
-  --color-shadow-accent-light: #ffa683;
-  --color-shadow-accent-dark: #b13200;
+  --color-accent-100: #348cff;
+  --color-accent-200: #2e7be0;
+  --color-background-100: #ffffff;
+  --color-background-200: #fafafa;
+  --color-background-300: #f5f5f5;
+  --color-foreground-100: #292929;
+  --color-foreground-200: #292929;
+  --color-foreground-300: #5d5d5d;
+  --color-border-100: #ebebeb;
+  --color-border-100-50: #ebebeb80;
+  --color-selection-bg: #c7e0ff;
+  --color-selection-text: #1f5eae;
+  --color-shadow-accent-light: #c7e0ff;
+  --color-shadow-accent-dark: #1f5eae;
 
   /* Category colors */
   --color-compute-100: #0a95ff;
@@ -102,9 +105,9 @@
   --color-media-200: #f8ebee;
 
   /* Status colors */
-  --color-status-live: oklch(72.3% 0.219 149.579);
-  --color-status-draft: oklch(68.1% 0.162 75.834);
-  --color-status-building: oklch(62.3% 0.214 259.815);
+  --color-status-live: #15803d;
+  --color-status-draft: #f59e0b;
+  --color-status-building: #348cff;
 
   /* Spacing / layout */
   --spacing: 0.25rem;
@@ -142,27 +145,27 @@
 }
 
 [data-mode="dark"] {
-  /* Seal-inspired dark palette: violet-tinted surfaces around hue 285, not neutral black. */
-  --color-kumo-base: oklch(0.115 0.012 285);
-  --color-kumo-elevated: oklch(0.155 0.011 285);
-  --color-kumo-tint: oklch(0.225 0.025 285);
-  --color-kumo-overlay: oklch(0.155 0.011 285);
-  --color-kumo-recessed: oklch(0.1 0.012 285);
-  --color-kumo-control: oklch(0.155 0.011 285);
+  /* Embed defines light only. This is its neutral ramp on dark, with its blues for dark grounds. */
+  --color-kumo-base: #161616;
+  --color-kumo-elevated: #1c1c1c;
+  --color-kumo-tint: #292929;
+  --color-kumo-overlay: #1c1c1c;
+  --color-kumo-recessed: #111111;
+  --color-kumo-control: #1c1c1c;
   --color-kumo-contrast: var(--color-kumo-brand);
   --color-kumo-strong: var(--color-kumo-brand-hover);
-  --color-kumo-fill: oklch(0.225 0.025 285);
-  --color-kumo-fill-hover: oklch(0.295 0.045 285);
-  --color-kumo-interact: oklch(0.34 0.022 285);
-  --color-kumo-line: oklch(0.34 0.022 285);
-  --color-kumo-ring: oklch(0.52 0.065 285);
-  --color-kumo-bubble-user: oklch(0.225 0.025 285);
+  --color-kumo-fill: #292929;
+  --color-kumo-fill-hover: #3a3a3a;
+  --color-kumo-interact: #474747;
+  --color-kumo-line: #303030;
+  --color-kumo-ring: #474747;
+  --color-kumo-bubble-user: #292929;
 
-  --color-kumo-brand: #b84e00;
-  --color-kumo-brand-hover: #a54200;
+  --color-kumo-brand: #1a6ff6;
+  --color-kumo-brand-hover: #2567d8;
 
-  --color-kumo-info: oklch(62.3% 0.214 259.815);
-  --color-kumo-info-tint: oklch(0.25 0.065 259.815);
+  --color-kumo-info: #348cff;
+  --color-kumo-info-tint: #16263d;
   --color-kumo-warning: oklch(55.5% 0.163 48.998);
   --color-kumo-warning-tint: oklch(0.27 0.06 84.429);
   --color-kumo-danger: oklch(50.5% 0.213 27.518);
@@ -174,31 +177,31 @@
   --color-kumo-arrow-edge: transparent;
   --color-kumo-arrow-stroke: var(--color-kumo-line);
 
-  --text-color-kumo-default: oklch(0.92 0.01 285);
-  --text-color-kumo-default-hover: oklch(0.97 0.006 285);
+  --text-color-kumo-default: #f0f0f0;
+  --text-color-kumo-default-hover: #ffffff;
   --text-color-kumo-inverse: #ffffff;
-  --text-color-kumo-strong: oklch(0.92 0.01 285);
-  --text-color-kumo-subtle: oklch(0.66 0.02 285);
-  --text-color-kumo-inactive: oklch(0.58 0.025 285);
-  --text-color-kumo-brand: #ff8a5c;
-  --text-color-kumo-link: #ff8a5c;
+  --text-color-kumo-strong: #ffffff;
+  --text-color-kumo-subtle: #b3b3b3;
+  --text-color-kumo-inactive: #9e9e9e;
+  --text-color-kumo-brand: #7db0ff;
+  --text-color-kumo-link: #7db0ff;
   --text-color-kumo-success: oklch(79.2% 0.209 151.711);
   --text-color-kumo-danger: oklch(70.4% 0.191 22.216);
   --text-color-kumo-warning: oklch(82.8% 0.189 84.429);
 
-  --color-accent-100: #b84e00;
-  --color-accent-200: #ff8a5c;
-  --color-background-100: oklch(0.115 0.012 285);
-  --color-background-200: oklch(0.155 0.011 285);
-  --color-background-300: oklch(0.225 0.025 285);
-  --color-foreground-100: oklch(0.92 0.01 285);
-  --color-foreground-200: oklch(0.78 0.018 285);
-  --color-foreground-300: oklch(0.66 0.02 285);
-  --color-border-100: oklch(0.34 0.022 285);
-  --color-border-100-50: oklch(0.34 0.022 285 / 0.5);
+  --color-accent-100: #1a6ff6;
+  --color-accent-200: #7db0ff;
+  --color-background-100: #161616;
+  --color-background-200: #1c1c1c;
+  --color-background-300: #292929;
+  --color-foreground-100: #f0f0f0;
+  --color-foreground-200: #d6d6d6;
+  --color-foreground-300: #b3b3b3;
+  --color-border-100: #303030;
+  --color-border-100-50: #30303080;
   --color-selection-bg: color-mix(in srgb, var(--color-kumo-brand) 28%, transparent);
-  --color-selection-text: oklch(0.97 0.006 285);
-  --color-shadow-accent-light: #ff663355;
+  --color-selection-text: #ffffff;
+  --color-shadow-accent-light: #348cff55;
   --color-shadow-accent-dark: #00000080;
 
   --color-compute-100: oklch(74% 0.16 250);
@@ -315,7 +318,7 @@ code {
 
 .prompt-input:focus-within {
   border-color: var(--color-kumo-brand);
-  box-shadow: var(--shadow-stack), 0 0 0 3px var(--color-selection-bg);
+  box-shadow: var(--shadow-stack);
 }
 
 /* Template card hover */
@@ -372,40 +375,40 @@ html {
 
 .themed-user-bubble-shadow {
   box-shadow:
-    0 1px 1px rgba(82, 16, 0, 0.03),
+    0 1px 1px rgba(0, 0, 0, 0.03),
     inset 0 1px 0 color-mix(in srgb, var(--color-kumo-fill) 65%, transparent);
 }
 
 .themed-thumbnail-shadow {
-  box-shadow: 0 2px 14px rgba(20, 17, 16, 0.1);
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.1);
 }
 
 .themed-floating-shadow {
-  box-shadow: 0 8px 20px rgba(82, 16, 0, 0.1);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
 }
 
 .themed-floating-shadow-lg {
-  box-shadow: 0 14px 36px rgba(82, 16, 0, 0.1);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.1);
 }
 
 .themed-bottom-shadow {
-  box-shadow: 0 4px 10px -8px rgba(82, 16, 0, 0.1);
+  box-shadow: 0 4px 10px -8px rgba(0, 0, 0, 0.1);
 }
 
 .themed-compact-shadow {
-  box-shadow: 0 8px 24px -20px rgba(82, 16, 0, 0.28);
+  box-shadow: 0 8px 24px -20px rgba(0, 0, 0, 0.28);
 }
 
 .themed-compact-shadow:focus-within {
-  box-shadow: 0 10px 28px -20px rgba(82, 16, 0, 0.34);
+  box-shadow: 0 10px 28px -20px rgba(0, 0, 0, 0.34);
 }
 
 .themed-card-hover-shadow:hover {
-  box-shadow: 0 8px 20px -16px rgba(82, 16, 0, 0.12);
+  box-shadow: 0 8px 20px -16px rgba(0, 0, 0, 0.12);
 }
 
 .themed-row-hover-shadow:hover {
-  box-shadow: 0 8px 20px -18px rgba(82, 16, 0, 0.28);
+  box-shadow: 0 8px 20px -18px rgba(0, 0, 0, 0.28);
 }
 
 .themed-accent-glow {
@@ -876,4 +879,14 @@ body:has([role="dialog"], [role="alertdialog"]) .app-header {
 /* Kumo applies Tooltip className to its trigger, so target this richer popup by its content. */
 .kumo-tooltip-popup:has([data-skill-tooltip]) {
   border-radius: 10px;
+}
+
+/* Embed buttons are flat. Kumo sets its gradient stops inline, hence !important. */
+[style*="--kumo-button-emphasis-gradient-end"] {
+  --kumo-button-emphasis-bg: var(--kumo-button-emphasis-gradient-end) !important;
+  --kumo-button-emphasis-gradient-start: var(--kumo-button-emphasis-gradient-end) !important;
+  --kumo-button-emphasis-ring: var(--kumo-button-emphasis-gradient-end) !important;
+}
+[style*="--kumo-button-emphasis-gradient-end"]:not(:disabled):hover {
+  filter: brightness(0.94);
 }

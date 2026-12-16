@@ -1,17 +1,15 @@
 import { Link } from '@tanstack/react-router'
-import { Hexagon, List, X } from '@phosphor-icons/react'
+import { List, X } from '@phosphor-icons/react'
 import { useOptionalAuthenticatedApi } from '../AuthContext'
 import { useGatekeeperApps } from '../useGatekeeperApps'
-import { useSiteName } from '../ServerConfigContext'
 import { useState, useEffect, useRef } from 'react'
 import UserMenu from './UserMenu'
 import TopBarNotice from '../TopBarNotice'
-import SiteLogo from './SiteLogo'
+import SiteBrand from './SiteBrand'
 
 export default function Header() {
   const auth = useOptionalAuthenticatedApi()
   const gatekeeperApps = useGatekeeperApps()
-  const siteName = useSiteName()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   const headerRef = useRef<HTMLElement>(null)
@@ -46,12 +44,7 @@ export default function Header() {
         {/* Logo */}
         <div className="flex items-center gap-6">
           <Link to="/" className="flex items-center gap-2">
-            <SiteLogo size={22} className="shrink-0">
-              <Hexagon size={22} className="text-kumo-brand" weight="bold" />
-            </SiteLogo>
-            <span className="text-base font-semibold tracking-tight text-kumo-default">
-              {siteName}
-            </span>
+            <SiteBrand size={22} className="text-base" />
           </Link>
 
           {/* Desktop nav links */}

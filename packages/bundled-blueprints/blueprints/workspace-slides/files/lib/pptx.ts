@@ -1,9 +1,10 @@
 // The Slides deck as a PowerPoint file: the shared pptx library draws the
 // blocks, and this adapts the house-style pieces it has no native block for
-// (the orange cover, the dot grid, the brand bar, SVG artwork, logos).
+// (the blue cover, the dot grid, the brand bar, SVG artwork, logos).
 
 import { deckToPptx } from "@gadgets/bundled-blueprints/libraries/pptx/server";
 import { COVER_ORANGE_PNG } from "./branding.ts";
+import { BRAND_BAR_STOPS } from "./layouts.ts";
 import { dotGridOpacity, type PptxAssets } from "./brand-rasters.ts";
 import { highlightColorFor } from "./highlight.ts";
 import { deckLogoBox, logoAlt, logoBlockBox, logoShowsOn } from "./logo.ts";
@@ -25,7 +26,7 @@ interface ExportBlock {
 
 // The content-slide brand bar (client BOTTOM_BAR_SVG): exported as a native gradient.
 function isBrandBarSvg(raw: string): boolean {
-  return /viewBox=["']0 0 1200 12["']/.test(raw) && raw.includes("#FF6633") && raw.includes("#F6821F") && raw.includes("#FBAD41");
+  return /viewBox=["']0 0 1200 12["']/.test(raw) && BRAND_BAR_STOPS.some(stops => stops.every(stop => raw.includes(stop)));
 }
 function svgDataUrlMarkup(src: string): string | null {
   const comma = src.indexOf(",");
@@ -97,7 +98,7 @@ function withHighlightColors(slide: Slide): Slide {
       : b),
   };
 }
-// The deck's PowerPoint file. Cover slides get the orange artwork as a
+// The deck's PowerPoint file. Cover slides get the blue artwork as a
 // full-slide picture under the inset surface (when on) and the dot grid;
 // every other slide's dot grid is a picture under its blocks. The deck logo
 // goes on top of those, under the blocks, on every slide it shows on. These
@@ -155,7 +156,7 @@ export function deckToSlidesPptx(deck: Deck, assets: PptxAssets): ReadableStream
       y: 16,
       w: 1168,
       h: 643,
-      props: { kind: "rect", fill: "#fff9ef", stroke: "#f2e3d5", strokeWidth: 1, radius: 16 },
+      props: { kind: "rect", fill: "#ffffff", stroke: "#ebebeb", strokeWidth: 1, radius: 16 },
     });
     if (cover.dots) blocks.push(cover.dots);
     blocks.push(...cover.logo);

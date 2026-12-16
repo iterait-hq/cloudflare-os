@@ -1656,7 +1656,7 @@ function resolveSheetId(meta: DocumentMeta, sheet: unknown): string {
 function presenceId(v: unknown): string { return String(v || "").slice(0, 80); }
 function presenceColor(v: unknown): string {
   const color = String(v || "");
-  return /^(#[0-9a-f]{3,8}|(rgb|hsl)a?\([\d.%,\s/]{1,40}\))$/i.test(color) ? color : "#e1632e";
+  return /^(#[0-9a-f]{3,8}|(rgb|hsl)a?\([\d.%,\s/]{1,40}\))$/i.test(color) ? color : "#348cff";
 }
 function valueText(v: unknown): string {
   if (v == null) return "";

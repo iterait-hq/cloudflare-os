@@ -198,9 +198,9 @@ const CSS = `
   --press: rgba(24,24,32,0.085);
   --line: rgba(24,24,32,0.08);
   --line-strong: rgba(24,24,32,0.15);
-  --accent: #e1632e;
-  --accent-soft: rgba(225,99,46,0.12);
-  --selection: rgba(225,99,46,0.2);
+  --accent: #348cff;
+  --accent-soft: rgba(52,140,255,0.12);
+  --selection: rgba(52,140,255,0.2);
   --code-bg: rgba(24,24,32,0.05);
   --tip-bg: #1d1d21;
   --tip-text: #f4f4f5;
@@ -229,9 +229,9 @@ const CSS = `
     --press: rgba(255,255,255,0.1);
     --line: rgba(255,255,255,0.08);
     --line-strong: rgba(255,255,255,0.15);
-    --accent: #f0743d;
-    --accent-soft: rgba(240,116,61,0.16);
-    --selection: rgba(240,116,61,0.32);
+    --accent: #348cff;
+    --accent-soft: rgba(52,140,255,0.16);
+    --selection: rgba(52,140,255,0.32);
     --code-bg: rgba(255,255,255,0.07);
     --tip-bg: #f1f1f3;
     --tip-text: #19191c;

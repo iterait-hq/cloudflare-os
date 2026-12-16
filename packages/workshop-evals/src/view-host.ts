@@ -548,9 +548,9 @@ async function within<T>(work: Promise<T>, ms: number): Promise<T | typeof TIMED
 // The frame style the Workshop gives a view (uiBlockFrame.ts's frameHead), in its light theme, with
 // the token values the Workshop computed on 2026-10-28.
 const VIEW_STYLE = `<style>
-  :root { color-scheme: light; --color-kumo-base: #fcfcfb; --color-kumo-elevated: #f8f8f7;
-    --color-kumo-line: #1411100f; --text-color-kumo-default: #1c1a18;
-    --text-color-kumo-subtle: oklch(52% 0.006 60); --color-kumo-brand: #ff4801;
+  :root { color-scheme: light; --color-kumo-base: #ffffff; --color-kumo-elevated: #fdfdfd;
+    --color-kumo-line: #ebebeb; --text-color-kumo-default: #292929;
+    --text-color-kumo-subtle: #5d5d5d; --color-kumo-brand: #348cff;
     --color-kumo-success: oklch(72.3% 0.219 149.579); --color-kumo-warning: oklch(79.5% 0.184 86.047);
     --color-kumo-danger: oklch(63.7% 0.237 25.331);
     --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
@@ -578,7 +578,7 @@ ${html}
 }
 
 // The chat's background shows through the view's transparent page.
-const SHELL = `<!DOCTYPE html><body style="margin:0;background:#fcfcfb"><iframe sandbox="allow-scripts"
+const SHELL = `<!DOCTYPE html><body style="margin:0;background:#ffffff"><iframe sandbox="allow-scripts"
   style="border:0;width:${FRAME_WIDTH}px;height:${FRAME_HEIGHT}px"></iframe></body>`;
 
 let browser: Promise<Browser> | undefined;

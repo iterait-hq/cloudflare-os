@@ -5,21 +5,6 @@ import { useState, useEffect } from 'react'
 import { WorkspaceMetadataWithTimestamps } from '@gadgets/workshop-shared/api'
 
 // A simple deterministic gradient based on the gadget ID
-function getGradient(id: string): string {
-  const gradients = [
-    'from-[#4A154B] to-[#7C3085]',
-    'from-[#0052CC] to-[#2684FF]',
-    'from-[#5865F2] to-[#7983F5]',
-    'from-[#34A853] to-[#4285F4]',
-    'from-[#24292e] to-[#555]',
-    'from-[#E01E5A] to-[#ECB22E]',
-    'from-orange-600 to-red-600',
-    'from-emerald-600 to-teal-600',
-  ]
-  const idx = id.charCodeAt(0) % gradients.length
-  return gradients[idx]
-}
-
 function formatRelativeTime(date: Date): string {
   const now = Date.now()
   const diff = now - date.getTime()
@@ -33,17 +18,15 @@ function formatRelativeTime(date: Date): string {
 }
 
 function AppRow({ gadget }: { gadget: WorkspaceMetadataWithTimestamps }) {
-  const gradient = getGradient(gadget.id)
-
   return (
     <Link
       to="/workspace/$id"
       params={{ id: gadget.id }}
       className="group flex items-center gap-4 p-3 rounded-xl border border-kumo-line bg-kumo-base hover:border-kumo-fill transition-all cursor-pointer"
     >
-      {/* Gradient swatch */}
+      {/* Swatch */}
       <div
-        className={`w-10 h-10 rounded-lg bg-gradient-to-br ${gradient} flex-shrink-0`}
+        className={`w-10 h-10 rounded-lg bg-kumo-brand flex-shrink-0`}
       />
 
       {/* Info */}

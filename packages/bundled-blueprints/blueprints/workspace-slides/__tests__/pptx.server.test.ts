@@ -69,7 +69,7 @@ const slide = (blocks: Slide["blocks"], background: Slide["background"] = { colo
   ({ id: "s", background, blocks });
 
 const PNG_1x1 = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==";
-const BRAND_BAR = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 12" preserveAspectRatio="none"><defs><linearGradient id="g"><stop offset="0" stop-color="#FF6633"/><stop offset=".5" stop-color="#F6821F"/><stop offset="1" stop-color="#FBAD41"/></linearGradient></defs><rect width="1200" height="12" fill="url(#g)"/></svg>';
+const BRAND_BAR = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 12" preserveAspectRatio="none"><defs><linearGradient id="g"><stop offset="0" stop-color="#2567D8"/><stop offset=".5" stop-color="#3A83F7"/><stop offset="1" stop-color="#A9CBFF"/></linearGradient></defs><rect width="1200" height="12" fill="url(#g)"/></svg>';
 // A valid, transparent PNG of the given size; `mark` sets one pixel, so each is distinct.
 function blankPng(w: number, h: number, mark = 0): string {
   const crcTable = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
@@ -89,7 +89,7 @@ function blankPng(w: number, h: number, mark = 0): string {
   const idat = deflateSync(pixels);
   return "data:image/png;base64," + Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk("IHDR", ihdr), chunk("IDAT", idat), chunk("IEND", new Uint8Array())]).toString("base64");
 }
-const ART = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 10"><rect width="20" height="10" fill="#FF6633"/></svg>';
+const ART = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 10"><rect width="20" height="10" fill="#2567D8"/></svg>';
 async function sha(value: string): Promise<string> {
   const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value)));
   return [...digest.subarray(0, 16)].map((b) => b.toString(16).padStart(2, "0")).join("");
@@ -121,7 +121,7 @@ describe("Slides PowerPoint export", () => {
       { id: "7", type: "box", x: 900, y: 200, w: 220, h: 100, props: { title: "Box", dashed: true } },
       { id: "8", type: "tonePill", x: 600, y: 400, props: { text: "status", tone: "ruby" } },
       { id: "9", type: "divider", x: 36, y: 500, w: 1128, props: {} },
-      { id: "10", type: "shape", x: 36, y: 520, w: 100, h: 60, props: { kind: "ellipse", fill: "#F6821F" } },
+      { id: "10", type: "shape", x: 36, y: 520, w: 100, h: 60, props: { kind: "ellipse", fill: "#3A83F7" } },
       { id: "11", type: "image", x: 200, y: 520, w: 80, h: 80, props: { src: PNG_1x1, radius: 12 } },
       { id: "12", type: "arrow", x: 0, y: 0, props: { x1: 300, y1: 600, x2: 500, y2: 600, label: "req" } },
       { id: "13", type: "logo", x: 964, y: 31, w: 200, props: { text: "Acme", variant: "dark", scale: 0.75, align: "right" } },
@@ -146,7 +146,7 @@ describe("Slides PowerPoint export", () => {
   it("layers the cover artwork, the inset surface and the dot grid under the cover's blocks", async () => {
     const parts = await exportDeck({ slides: [
       slide([{ id: "t", type: "title", x: 33, y: 245, w: 760, props: { text: "Cover", color: "#FFFFFF" } }],
-        { color: "#F6821F", inset: true, coverOrange: true, dotGrid: 0.3 }),
+        { color: "#3A83F7", inset: true, coverOrange: true, dotGrid: 0.3 }),
     ] });
     const xml = text(parts, "ppt/slides/slide1.xml");
     expect(shapes(xml).map(nameOf)).toEqual(["Block 1 image", "Block 2 shape", "Block 3 image", "Block 4 title"]);
@@ -159,7 +159,7 @@ describe("Slides PowerPoint export", () => {
     expect(shapeNamed(xml, "Block 4 title")).toContain('<p:nvPr><p:ph type="title"/></p:nvPr>');
     expect(art).toContain(`<a:off x="0" y="0"/><a:ext cx="${1200 * 10160}" cy="${675 * 10160}"/>`);
     // The cover's inset surface, inset by half its 1px border.
-    expect(shapeNamed(xml, "Block 2 shape")).toContain('<a:srgbClr val="FFF9EF">');
+    expect(shapeNamed(xml, "Block 2 shape")).toContain('<a:srgbClr val="FFFFFF">');
     // The background itself is not repeated under the artwork as an inset surface.
     expect(xml).not.toContain('name="Inset surface"');
     expect([...parts.keys()].filter((n) => n.startsWith("ppt/media/"))).toHaveLength(2);
@@ -210,7 +210,7 @@ describe("Slides PowerPoint export", () => {
   // the whole deck and fail the export: past their share, an SVG keeps only the blank stand-in.
   it("gives SVG stand-ins a share of the export's pixels, past which they fall back to blank", async () => {
     // 27 distinct 1600 x 1600 rasters would be 69.1M pixels, past the library's 64Mi (67.1M).
-    const arts = Array.from({ length: 27 }, (_, i) => ART.replace("#FF6633", `#FF66${String(i).padStart(2, "0")}`));
+    const arts = Array.from({ length: 27 }, (_, i) => ART.replace("#2567D8", `#FF66${String(i).padStart(2, "0")}`));
     const rasters = Object.fromEntries(await Promise.all(arts.map(async (a, i) => [await sha(a), blankPng(1600, 1600, i + 1)])));
     const deck: Deck = { slides: arts.map((markup, i) => ({ id: `s${i}`, background: { color: "#FFFFFF", inset: false }, blocks: [{ id: "a", type: "svg", x: 0, y: 0, w: 200, h: 100, props: { markup } }] })) };
     const parts = await exportDeck(deck, rasters);
@@ -231,13 +231,13 @@ describe("Slides PowerPoint export", () => {
     const raster = PNG_1x1;
     const svgUrl = "data:image/svg+xml;base64," + btoa(ART);
     const deck: Deck = { slides: [slide([
-      { id: "a", type: "svg", x: 100, y: 100, w: 200, h: 100, props: { markup: ART, background: "#FFF4E6" } },
+      { id: "a", type: "svg", x: 100, y: 100, w: 200, h: 100, props: { markup: ART, background: "#F5F9FF" } },
       { id: "b", type: "image", x: 400, y: 100, w: 200, h: 100, props: { src: svgUrl } },
     ])] };
     const parts = await exportDeck(deck, { [await sha(ART)]: raster });
     const xml = text(parts, "ppt/slides/slide1.xml");
     // The SVG block's background is a native rectangle under the picture.
-    expect(shapeNamed(xml, "Block 1 shape")).toContain('<a:srgbClr val="FFF4E6">');
+    expect(shapeNamed(xml, "Block 1 shape")).toContain('<a:srgbClr val="F5F9FF">');
     for (const name of ["Block 2 image", "Block 3 image"]) expect(shapeNamed(xml, name)).toContain("<asvg:svgBlip");
     const media = [...parts.keys()].filter((n) => n.startsWith("ppt/media/"));
     const pngs = media.filter((n) => n.endsWith(".png")).map((n) => parts.get(n)!);
@@ -249,12 +249,12 @@ describe("Slides PowerPoint export", () => {
     // Both carry the artwork itself, decoded from the data URL for the image.
     const svgs = media.filter((n) => n.endsWith(".svg"));
     expect(svgs).toHaveLength(2);
-    for (const name of svgs) expect(text(parts, name)).toContain('<rect width="20" height="10" fill="#FF6633"/>');
+    for (const name of svgs) expect(text(parts, name)).toContain('<rect width="20" height="10" fill="#2567D8"/>');
   });
 
   it("shows an empty SVG block's \"Paste SVG markup\" slot, as the HTML and PDF exports do", async () => {
     const parts = await exportDeck({ slides: [slide([
-      { id: "e", type: "svg", x: 36, y: 400, w: 300, h: 200, props: { markup: "", fit: "contain", background: "#FFF4E6" } },
+      { id: "e", type: "svg", x: 36, y: 400, w: 300, h: 200, props: { markup: "", fit: "contain", background: "#F5F9FF" } },
     ])] });
     const xml = text(parts, "ppt/slides/slide1.xml");
     const slot = shapeNamed(xml, "Block 1 image");
@@ -279,7 +279,7 @@ const pictures = (xml: string) => shapes(xml).filter((s) => s.startsWith("<p:pic
 const runs = (xml: string) => [...xml.matchAll(/<a:r><a:rPr[^>]*>[\s\S]*?<a:srgbClr val="([0-9A-F]{6})">[\s\S]*?<a:t xml:space="preserve">([^<]*)<\/a:t>/g)].map((m) => [m[2], m[1]]);
 
 describe("Slides PowerPoint logos", () => {
-  const COVER = { color: "#F6821F", inset: false, coverOrange: true };
+  const COVER = { color: "#3A83F7", inset: false, coverOrange: true };
   // A 4 x 1 PNG: a wide logo, so its placement in the 140 x 40 box shows.
   const WIDE_PNG = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAABCAYAAAD5PA/NAAAAD0lEQVR4nGMUMgn7z4AEABX1AZ3v9LAyAAAAAElFTkSuQmCC";
 
@@ -354,7 +354,7 @@ describe("Slides PowerPoint logos", () => {
     const wordmark = shapeNamed(xml, "Block 3 logo");
     expect(wordmark).toContain(">Acme</a:t>");
     expect(wordmark).not.toContain(">.</a:t>");
-    expect(wordmark).not.toContain("F6821F");
+    expect(wordmark).not.toContain("3A83F7");
     expect(shapes(xml)).toHaveLength(3);
   });
 
@@ -364,6 +364,6 @@ describe("Slides PowerPoint logos", () => {
       slide([{ id: "t", type: "title", x: 35, y: 76, w: 984, props: { text: "Latency fell 38%", highlight: "38%", color: "#000000" } }]),
     ] });
     expect(runs(shapeNamed(text(parts, "ppt/slides/slide1.xml"), "Block 2 title"))).toEqual([["LeBron", "000000"], [" is the GOAT", "FFFFFF"]]);
-    expect(runs(shapeNamed(text(parts, "ppt/slides/slide2.xml"), "Block 1 title"))).toEqual([["Latency fell ", "000000"], ["38%", "FF5F2E"]]);
+    expect(runs(shapeNamed(text(parts, "ppt/slides/slide2.xml"), "Block 1 title"))).toEqual([["Latency fell ", "000000"], ["38%", "2567D8"]]);
   });
 });

@@ -35,7 +35,7 @@ import type {
 import { highlightColorFor } from "./lib/highlight.ts";
 import { clampView, isFit, stepScale, wheelPixels, wheelZoomFactor, zoomAt, type ZoomView } from "./lib/zoom.ts";
 import { parseSvgMarkup, scopeSvgIds, svgArtworkSize } from "./lib/svg.ts";
-import { SLIDE_LAYOUTS, type SlideTemplate } from "./lib/layouts.ts";
+import { BRAND_BAR_STOPS, SLIDE_LAYOUTS, type SlideTemplate } from "./lib/layouts.ts";
 import { LOGO_IMAGE_TYPES, LOGO_POSITIONS, deckLogoBox, isEmptyLogoSlot, logoAlt, logoBlockBox, logoShowsOn, newLogoBlockBox } from "./lib/logo.ts";
 
 // The bindings the Workshop's iframe bootstrap defines before this module runs: the RPC stub to
@@ -205,7 +205,7 @@ const ICONS: Record<string, string> = {
 // to match the app chrome: slides must look identical on screen, in HTML/PDF
 // export and (as far as the renderer allows) in PowerPoint.
 
-// The orange cover artwork is an embedded PNG owned by the server (shared
+// The blue cover artwork is an embedded PNG owned by the server (shared
 // with the PowerPoint exporter); it is fetched at boot, before the first
 // slide renders.
 let COVER_ORANGE_PNG = "";
@@ -220,7 +220,7 @@ let COVER_ORANGE_PNG = "";
 //     to PowerPoint as a native text box (the pptx library's renderLogo
 //     mirrors these numbers; keep them in sync). 24px at scale 1, line-height
 //     1, tracked -0.02em, never wraps; "dark" is black (white slides),
-//     "light" white (orange covers). With a width and `align: "right"` its
+//     "light" white (blue covers). With a width and `align: "right"` its
 //     right edge is pinned. Older decks may carry `accentDot`, from when it
 //     ended in a coloured full stop; that is ignored.
 //   • Emptied (no image, `text: ""`, as the library inserts it): an "Add your
@@ -268,17 +268,17 @@ var LOGO_FONT_PX = 24;
 var LOGO_DEFAULT_TEXT = "Workspace";
 
 var C = {
-  page: "#f5f1eb",
-  surface: "#fff9ef",
-  surfaceSoft: "#fff4e6",
-  text: "#2b0b05",
-  muted: "#7b6254",
-  subtle: "#a89082",
-  border: "#ead6c4",
-  borderLight: "#f2e3d5",
-  orange: "#ff5f2e",
-  orangeDark: "#c84724",
-  blue: "#0a95ff",
+  page: "#f5f5f7",
+  surface: "#ffffff",
+  surfaceSoft: "#f5f9ff",
+  text: "#171719",
+  muted: "#5d5d5d",
+  subtle: "#707070",
+  border: "#e3e3e3",
+  borderLight: "#ebebeb",
+  accent: "#2567d8",
+  accentDark: "#1f5eae",
+  blue: "#3a83f7",
   purple: "#9b3ff6",
   green: "#26a641",
   yellow: "#f5a623"
@@ -291,8 +291,8 @@ var toneFill: Record<string, string> = {
 };
 var toneColor: Record<string, string> = {
   neutral: "#747474",
-  tangerine: "#F6821F",
-  ruby: "#FF6633"
+  tangerine: "#3A83F7",
+  ruby: "#2567D8"
 };
 var FONT = "Inter, Arial, sans-serif";
 var MONO = '"Apercu Mono Pro", ui-monospace, SFMono-Regular, Menlo, monospace';
@@ -313,7 +313,7 @@ var COMPONENTS: Record<string, ComponentDef> = {
     render(props, ctx) {
       return ctx.inlineText(el("div", {
         style: {
-          color: "#FF6633",
+          color: "#2567D8",
           fontSize: "10px",
           fontWeight: "600",
           lineHeight: "1",
@@ -676,7 +676,7 @@ var COMPONENTS: Record<string, ComponentDef> = {
             flex: "0 0 6px",
             marginTop: compact ? "7px" : "8px",
             borderRadius: "50%",
-            background: "#F6821F"
+            background: "#3A83F7"
           }
         }));
         const textEl = el("div", {
@@ -744,7 +744,7 @@ var COMPONENTS: Record<string, ComponentDef> = {
       if (props.eyebrow || ctx.editing) {
         wrap.appendChild(ctx.inlineText(el("div", {
           style: {
-            color: "#FF6633",
+            color: "#2567D8",
             fontSize: "10px",
             fontWeight: "600",
             letterSpacing: "0.05em",
@@ -1080,7 +1080,7 @@ var COMPONENTS: Record<string, ComponentDef> = {
       const raw = (props.markup || "").trim();
       const isBrandBar = isBrandBarMarkup(raw);
       if (isBrandBar) {
-        wrap.style.background = "linear-gradient(90deg, #FF6633 0%, #F6821F 50%, #FBAD41 100%)";
+        wrap.style.background = "linear-gradient(90deg, #2567D8 0%, #3A83F7 50%, #A9CBFF 100%)";
       }
       if (!raw) {
         wrap.style.border = `1px dashed ${hexA(C.muted, 0.35)}`;
@@ -1101,7 +1101,7 @@ var COMPONENTS: Record<string, ComponentDef> = {
       if (!node) {
         wrap.appendChild(el("div", {
           text: "Invalid SVG",
-          style: { color: C.orange, fontSize: "12px", fontWeight: "700" }
+          style: { color: C.accent, fontSize: "12px", fontWeight: "700" }
         }));
         return wrap;
       }
@@ -1192,8 +1192,8 @@ var COMPONENTS: Record<string, ComponentDef> = {
     render(props) {
       const color = ({
         muted: "#747474",
-        tangerine: "#F6821F",
-        ruby: "#FF6633"
+        tangerine: "#3A83F7",
+        ruby: "#2567D8"
       } as Record<string, string>)[String(props.color)] || "#747474";
       const svgEl = svg("svg", {
         width: 1200,
@@ -1303,13 +1303,13 @@ var COMP_ICON: Record<string, string> = {
 };
 // The content-slide brand bar (drawn natively, as a gradient, everywhere).
 function isBrandBarMarkup(raw: string): boolean {
-  return /viewBox=["']0 0 1200 12["']/.test(raw) && raw.includes("#FF6633") && raw.includes("#F6821F") && raw.includes("#FBAD41");
+  return /viewBox=["']0 0 1200 12["']/.test(raw) && BRAND_BAR_STOPS.some(stops => stops.every(stop => raw.includes(stop)));
 }
 
 /* ═════════════════════════ 3. Slide templates ════════════════════════════ */
 // The "New slide" menu: each layout (lib/layouts.ts) as the editor offers it.
 const LAYOUTS: Array<{ key: SlideLayout; label: string; sub: string; icon: string }> = [
-  { key: "title", label: "Title slide", sub: "Orange cover", icon: "layoutTitle" },
+  { key: "title", label: "Title slide", sub: "Blue cover", icon: "layoutTitle" },
   { key: "content", label: "Narrative", sub: "Standard content slide", icon: "layoutContent" },
   { key: "twoColumn", label: "Two columns", sub: "Side-by-side comparison", icon: "layoutTwo" },
   { key: "fourColumn", label: "Four columns", sub: "Compact structured overview", icon: "layoutFour" }
@@ -1320,7 +1320,7 @@ function DotGrid(opacity = 0.42): HTMLDivElement {
       position: "absolute",
       inset: "0",
       opacity: String(opacity),
-      backgroundImage: "radial-gradient(circle, #fff7ef 1.5px, transparent 1.5px)",
+      backgroundImage: "radial-gradient(circle, #ffffff 1.5px, transparent 1.5px)",
       backgroundSize: "38px 36px",
       backgroundPosition: "30px 18px",
       pointerEvents: "none"
@@ -1724,7 +1724,7 @@ function renderBlockUnsafe(slide: Slide, block: Block): HTMLElement | SVGSVGElem
           y1: p.y1,
           x2: p.x2,
           y2: p.y2,
-          stroke: groupSelected ? hexA(C.orange, 0.3) : "transparent",
+          stroke: groupSelected ? hexA(C.accent, 0.3) : "transparent",
           "stroke-width": "18",
           "stroke-linecap": "round",
           style: "cursor:pointer;pointer-events:stroke;"
@@ -1773,7 +1773,7 @@ function renderBlockUnsafe(slide: Slide, block: Block): HTMLElement | SVGSVGElem
     wrap.style.cursor = "move";
     attachBlockInteractions(wrap, slide, block, def);
     if (selection.has(block.id)) {
-      wrap.style.outline = `2px solid ${C.orange}`;
+      wrap.style.outline = `2px solid ${C.accent}`;
       wrap.style.outlineOffset = "2px";
       wrap.style.zIndex = "5";
       // Resize handles are for a single selection.
@@ -1781,7 +1781,7 @@ function renderBlockUnsafe(slide: Slide, block: Block): HTMLElement | SVGSVGElem
     } else {
       wrap.addEventListener("mouseenter", () => {
         if (!selection.has(block.id) && !shellRef.root?.classList.contains("dragging"))
-          wrap.style.outline = `1px dashed ${hexA(C.orange, 0.55)}`;
+          wrap.style.outline = `1px dashed ${hexA(C.accent, 0.55)}`;
       });
       wrap.addEventListener("mouseleave", () => {
         if (!selection.has(block.id)) wrap.style.outline = "none";
@@ -1879,7 +1879,7 @@ function bindInlineText<E extends HTMLElement>(elem: E, slide: Slide, block: Blo
     });
     elem.addEventListener("compositionend", () => elem.dispatchEvent(new Event("input")));
     elem.addEventListener("focus", () => {
-      elem.style.outline = `1px dashed ${hexA(C.orange, 0.55)}`;
+      elem.style.outline = `1px dashed ${hexA(C.accent, 0.55)}`;
       elem.style.outlineOffset = "2px";
     });
     elem.addEventListener("blur", async () => {
@@ -2114,7 +2114,7 @@ function bindInlineList<E extends HTMLElement>(list: E, slide: Slide, block: Blo
   };
   list.addEventListener("focusin", () => {
     flushListEdit = save;
-    list.style.outline = `1px dashed ${hexA(C.orange, 0.55)}`;
+    list.style.outline = `1px dashed ${hexA(C.accent, 0.55)}`;
     list.style.outlineOffset = "2px";
   });
   // Save once focus has left the whole list (not when moving between rows),
@@ -2298,7 +2298,7 @@ function startMarquee(e: PointerEvent): void {
     }
     for (const it of items) {
       if (!it.node) continue;
-      it.node.style.outline = hits.has(it.id) ? `2px solid ${C.orange}` : "none";
+      it.node.style.outline = hits.has(it.id) ? `2px solid ${C.accent}` : "none";
       it.node.style.outlineOffset = "2px";
     }
   };
@@ -2414,7 +2414,7 @@ function drawSnapGuides(frame: HTMLElement | null, xs: number[], ys: number[]): 
         width: "1px",
         height: "675px",
         marginLeft: "-0.5px",
-        background: C.orange,
+        background: C.accent,
         opacity: "0.9"
       }
     }));
@@ -2428,7 +2428,7 @@ function drawSnapGuides(frame: HTMLElement | null, xs: number[], ys: number[]): 
         width: "1200px",
         height: "1px",
         marginTop: "-0.5px",
-        background: C.orange,
+        background: C.accent,
         opacity: "0.9"
       }
     }));
@@ -2447,7 +2447,7 @@ function addResizeHandle(wrap: HTMLElement, slide: Slide, block: Block, def: Com
       width: "12px",
       height: "12px",
       background: "#fff",
-      border: `2px solid ${C.orange}`,
+      border: `2px solid ${C.accent}`,
       borderRadius: "3px",
       cursor: "nwse-resize",
       zIndex: "10"
@@ -2508,7 +2508,7 @@ function renderArrowHandles(slide: Slide, block: Block): HTMLDivElement[] {
         width: "14px",
         height: "14px",
         background: "#fff",
-        border: `2px solid ${C.orange}`,
+        border: `2px solid ${C.accent}`,
         borderRadius: "50%",
         cursor: "grab",
         pointerEvents: "auto",
@@ -2639,9 +2639,9 @@ const APP_CSS = `
   --line: rgba(24,24,32,0.08);
   --line-strong: rgba(24,24,32,0.15);
   --field: rgba(24,24,32,0.045);
-  --accent: #e1632e;
-  --accent-soft: rgba(225,99,46,0.12);
-  --selection: rgba(225,99,46,0.2);
+  --accent: #348cff;
+  --accent-soft: rgba(52,140,255,0.12);
+  --selection: rgba(52,140,255,0.2);
   --tip-bg: #1d1d21;
   --tip-text: #f4f4f5;
   --ok: #2f9e66;
@@ -2671,9 +2671,9 @@ const APP_CSS = `
     --line: rgba(255,255,255,0.08);
     --line-strong: rgba(255,255,255,0.15);
     --field: rgba(255,255,255,0.055);
-    --accent: #f0743d;
-    --accent-soft: rgba(240,116,61,0.16);
-    --selection: rgba(240,116,61,0.32);
+    --accent: #348cff;
+    --accent-soft: rgba(52,140,255,0.16);
+    --selection: rgba(52,140,255,0.32);
     --tip-bg: #f1f1f3;
     --tip-text: #19191c;
     --canvas: #111113;
@@ -3137,7 +3137,7 @@ button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent
 .bb-size-input::placeholder { color: var(--faint); }
 .blockbar .tb.bb-color { gap: 4px; padding: 0 6px 0 7px; }
 .bb-dot { width: 16px; height: 16px; flex: 0 0 16px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--line-strong); }
-.bb-dot.mixed { background: conic-gradient(#000 0 25%, #FF6633 0 50%, #FFF 0 75%, #F6821F 0); }
+.bb-dot.mixed { background: conic-gradient(#000 0 25%, #2567D8 0 50%, #FFF 0 75%, #3A83F7 0); }
 .bb-dot.none, .csw.none { background: linear-gradient(to top right, transparent calc(50% - 1px), var(--bad) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)), #fff; }
 .blockbar .tb.bb-menu { gap: 1px; padding: 0 5px 0 4px; }
 .blockbar .tb[aria-pressed="true"] { color: var(--accent); background: var(--accent-soft); }
@@ -4085,20 +4085,20 @@ function toggleInspector(force?: boolean): void {
 // − / + walk a type scale (the theme's own sizes); the number takes any size.
 var TYPE_SCALE = [10, 12, 14, 16, 17, 19, 22, 24, 28, 32, 36, 42, 48, 58, 64, 72, 84, 96, 120];
 // The corporate palette (README "Corporate tokens"); white is for text on
-// the orange covers. Dividers add the theme's two rule colours.
+// the blue covers. Dividers add the theme's two rule colours.
 /** A named colour, as the quick-action palettes list them. */
 type NamedColor = [name: string, color: string];
 var TEXT_COLORS: NamedColor[] = [
   ["Black", "#000000"],
   ["Muted gray", "#747474"],
   ["White", "#FFFFFF"],
-  ["Ruby", "#FF6633"],
-  ["Tangerine", "#F6821F"],
-  ["Mango", "#FBAD41"]
+  ["Deep blue", "#2567D8"],
+  ["Blue", "#3A83F7"],
+  ["Sky", "#A9CBFF"]
 ];
-var FILL_COLORS: NamedColor[] = [["No fill", "transparent"], ["White", "#FFFFFF"], ["Black", "#000000"], ["Muted gray", "#747474"], ["Ruby", "#FF6633"], ["Tangerine", "#F6821F"], ["Mango", "#FBAD41"]];
-var RULE_COLORS: NamedColor[] = [["Warm rule", "#EAD6C4"], ["Gray rule", "#E5E5E5"], ["Black", "#000000"], ["Muted gray", "#747474"], ["Ruby", "#FF6633"], ["Tangerine", "#F6821F"], ["Mango", "#FBAD41"]];
-var TONE_DOTS: NamedColor[] = [["Gray", "#747474"], ["Tangerine", "#F6821F"], ["Ruby", "#FF6633"]];
+var FILL_COLORS: NamedColor[] = [["No fill", "transparent"], ["White", "#FFFFFF"], ["Black", "#000000"], ["Muted gray", "#747474"], ["Deep blue", "#2567D8"], ["Blue", "#3A83F7"], ["Sky", "#A9CBFF"]];
+var RULE_COLORS: NamedColor[] = [["Light rule", "#EBEBEB"], ["Gray rule", "#E5E5E5"], ["Black", "#000000"], ["Muted gray", "#747474"], ["Deep blue", "#2567D8"], ["Blue", "#3A83F7"], ["Sky", "#A9CBFF"]];
+var TONE_DOTS: NamedColor[] = [["Gray", "#747474"], ["Blue", "#3A83F7"], ["Deep blue", "#2567D8"]];
 /** One quick action in the floating bar, by the kind of control it shows. */
 type QuickSpec =
   | { key: string; kind: "size"; single?: false }
@@ -4122,7 +4122,7 @@ var QUICK: Record<string, QuickSpec> = {
   ruleColor: { key: "color", kind: "color", label: "Color", palette: RULE_COLORS },
   pillTone: { key: "tone", kind: "dots", label: "Tone", options: ["neutral", "tangerine", "ruby"].map((v, i) => [v, ...TONE_DOTS[i]] as [string, string, string]) },
   arrowColor: { key: "color", kind: "dots", label: "Color", options: ["muted", "tangerine", "ruby"].map((v, i) => [v, ...TONE_DOTS[i]] as [string, string, string]) },
-  logoVariant: { key: "variant", kind: "dots", label: "Wordmark", options: [["light", "White wordmark (for orange)", "#FFFFFF"], ["dark", "Black wordmark (for white)", "#000000"]] },
+  logoVariant: { key: "variant", kind: "dots", label: "Wordmark", options: [["light", "White wordmark (for blue)", "#FFFFFF"], ["dark", "Black wordmark (for white)", "#000000"]] },
   dashed: { key: "dashed", kind: "toggle", icon: "dashed", label: "Dashed", on: true, off: false },
   compact: { key: "treatment", kind: "toggle", icon: "compact", label: "Compact spacing", on: "compact", off: "primary" },
   image: { key: "src", kind: "image", single: true }

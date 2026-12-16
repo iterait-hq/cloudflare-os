@@ -4,7 +4,6 @@ import {
   Blueprint,
   BookOpen,
   Compass,
-  Hexagon,
   House,
   MagnifyingGlass,
   SidebarSimple,
@@ -12,6 +11,8 @@ import {
   Stack,
 } from '@phosphor-icons/react'
 import { useSiteName } from '../../ServerConfigContext'
+import { EmbedMark } from '../EmbedLogo'
+import SiteBrand from '../SiteBrand'
 import SiteLogo from '../SiteLogo'
 import { useGatekeeperApps } from '../../useGatekeeperApps'
 import { openCommandPalette } from './commandPaletteBus'
@@ -54,9 +55,8 @@ export default function Sidebar({
     <aside
       aria-label="Primary"
       className={[
-        // Sidebar is the app chrome: a hair greyer than the (lighter) content canvas so the two
-        // surfaces read as distinct without a heavy divider.
-        'flex h-full flex-col border-r border-kumo-line bg-kumo-elevated',
+        // Sidebar sits borderless on the app frame, beside the floating content panel.
+        'flex h-full flex-col bg-kumo-elevated',
         collapsed ? 'w-[56px]' : 'w-[min(320px,100vw)] md:w-[260px]',
         'shrink-0 transition-[width] duration-200 ease-out',
       ].join(' ')}
@@ -64,18 +64,17 @@ export default function Sidebar({
       {/* Brand row */}
       <div
         className={[
-          'flex h-14 shrink-0 items-center border-b border-kumo-line',
-          collapsed ? 'justify-center px-1.5' : 'justify-between gap-2 px-3',
+          'flex h-14 shrink-0 items-center',
+          collapsed ? 'justify-center px-1.5' : 'justify-between gap-2 px-4',
         ].join(' ')}
       >
         <Link to="/" aria-label={siteName} className="flex min-w-0 items-center gap-2">
-          <SiteLogo size={20} className="shrink-0">
-            <Hexagon size={20} weight="bold" className="text-kumo-brand shrink-0" />
-          </SiteLogo>
-          {!collapsed && (
-            <span className="truncate text-[14px] leading-5 font-semibold tracking-[-0.25px] text-kumo-default">
-              {siteName}
-            </span>
+          {collapsed ? (
+            <SiteLogo size={20} className="shrink-0">
+              <EmbedMark size={20} className="shrink-0 text-kumo-strong" />
+            </SiteLogo>
+          ) : (
+            <SiteBrand size={20} className="text-[14px] leading-5 tracking-[-0.15px]" />
           )}
         </Link>
         {!collapsed && (

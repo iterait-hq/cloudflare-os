@@ -71,7 +71,7 @@ export interface Block {
 /** A block as handed to `addBlock` / `addBlocks`: the server mints the id when it is missing or taken. */
 export type BlockInput = Omit<Block, "id"> & { id?: string };
 
-/** A slide's background: fill colour, the inset surface, the dot grid's opacity, and the orange cover art. */
+/** A slide's background: fill colour, the inset surface, the dot grid's opacity, and the blue cover art. */
 export interface SlideBackground {
   color?: string;
   inset?: boolean;
